@@ -46,6 +46,8 @@
 
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- HTML2PDF untuk pratinjau & pembukaan di PDF Viewer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <style>
     html, body {
@@ -1838,7 +1840,83 @@
       if (db.settings.footerNote) lines.push(db.settings.footerNote);
       return lines.join('\n');
     }
+async function generateThermalPdfFile(inv) {
+      const area = document.getElementById('thermalPrintArea');
+      if (!area) throw new Error('Area nota tidak ditemukan');
 
+      await new Promise((resolve) => {
+        convertLogoToThermalBW(getActiveLogoSrc(), (bwDataUrl) => {
+          const imgEl = document.getElementById('thermalLogoEl');
+          if (imgEl && bwDataUrl) imgEl.src = bwDataUrl;
+          requestAnimationFrame(() => requestAnimationFrame(resolve));
+        });
+      });
+
+      const heightMm = Math.max(90, Math.ceil(area.scrollHeight * 0.264583) + 10);
+      const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
+      const fileName = `${safeNum}-80mm.pdf`;
+
+      const opt = {
+        margin: [2, 2, 2, 2],
+        filename: fileName,
+        image: { type: 'png', quality: 1 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false },
+        jsPDF: { unit: 'mm', format: [80, heightMm], orientation: 'portrait' }
+      };
+
+      const blob = await window.html2pdf().set(opt).from(area).outputPdf('blob');
+      const file = new File([blob], fileName, { type: 'application/pdf' });
+      return { blob, file, fileName };
+    }
+
+    async function handleInvoicePdf(invId, mode = 'view') {
+      const inv = db.invoices.find(x => x.id === invId);
+      if (!inv) return;
+
+      if (typeof window.html2pdf !== 'function') {
+        showToast('Library PDF belum termuat, membuka dialog cetak/simpan PDF.', 'info');
+        window.print();
+        return;
+      }
+
+      const viewBtn = document.getElementById('btnViewPdf');
+      const shareBtn = document.getElementById('btnSharePdf');
+      if (viewBtn) viewBtn.disabled = true;
+      if (shareBtn) shareBtn.disabled = true;
+
+      try {
+        const { blob, file, fileName } = await generateThermalPdfFile(inv);
+
+        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: fileName,
+            text: `Nota ${inv.number} - ${db.settings.name}`,
+            files: [file]
+          });
+          showToast('Pilih aplikasi PDF viewer pada menu berbagi.');
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank', 'noopener');
+        if (!win) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('PDF diunduh. Buka dari notifikasi / folder Download di PDF viewer.');
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('Gagal membuat PDF. Coba tombol Cetak Nota 80mm.', 'error');
+      } finally {
+        if (viewBtn) viewBtn.disabled = false;
+        if (shareBtn) shareBtn.disabled = false;
+      }
+    }
     function previewThermal(invId) {
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
@@ -1898,7 +1976,13 @@
           </div>
         </div>
         <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 no-print">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button id="btnViewPdf" onclick="handleInvoicePdf('${inv.id}', 'view')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+              <i class="fa-solid fa-file-pdf mr-1"></i> Lihat PDF
+            </button>
+            <button id="btnSharePdf" onclick="handleInvoicePdf('${inv.id}', 'share')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Buka / Share PDF
+            </button>
             <button onclick="copyThermalReceipt('${inv.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
               <i class="fa-brands fa-whatsapp mr-1"></i> Salin Teks Struk
             </button>
