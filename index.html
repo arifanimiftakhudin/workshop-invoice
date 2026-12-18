@@ -1869,54 +1869,117 @@ async function generateThermalPdfFile(inv) {
       return { blob, file, fileName };
     }
 
-    async function handleInvoicePdf(invId, mode = 'view') {
-      const inv = db.invoices.find(x => x.id === invId);
-      if (!inv) return;
+    async function generateThermalPdfFile(inv) {
+  const sourceArea = document.getElementById('thermalPrintArea');
+  if (!sourceArea) throw new Error('Area nota tidak ditemukan');
 
-      if (typeof window.html2pdf !== 'function') {
-        showToast('Library PDF belum termuat, membuka dialog cetak/simpan PDF.', 'info');
-        window.print();
-        return;
-      }
+  // Pastikan logo BW siap sebelum di-clone
+  const bwLogoSrc = await new Promise((resolve) => {
+    convertLogoToThermalBW(getActiveLogoSrc(), (dataUrl) => {
+      const imgEl = document.getElementById('thermalLogoEl');
+      if (imgEl && dataUrl) imgEl.src = dataUrl;
+      resolve(dataUrl || getActiveLogoSrc());
+    });
+  });
 
-      const viewBtn = document.getElementById('btnViewPdf');
-      const shareBtn = document.getElementById('btnSharePdf');
-      if (viewBtn) viewBtn.disabled = true;
-      if (shareBtn) shareBtn.disabled = true;
+  // Buat wadah offscreen bebas scroll/clipping modal (80mm ≈ 302px @ 96dpi)
+  const stage = document.createElement('div');
+  stage.style.cssText = [
+    'position:fixed',
+    'left:-9999px',
+    'top:0',
+    'width:302px',
+    'background:#ffffff',
+    'color:#000000',
+    'padding:8px',
+    'z-index:-1',
+    'overflow:visible'
+  ].join(';');
 
-      try {
-        const { blob, file, fileName } = await generateThermalPdfFile(inv);
+  const clone = sourceArea.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.cssText = [
+    'display:block',
+    'width:286px',
+    'max-width:286px',
+    'margin:0 auto',
+    'padding:4px',
+    'background:#ffffff',
+    'color:#000000',
+    'box-shadow:none',
+    'border-radius:0',
+    'font-family:"Courier New",Courier,monospace',
+    'font-size:11px',
+    'line-height:1.35',
+    'overflow:visible'
+  ].join(';');
 
-        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: fileName,
-            text: `Nota ${inv.number} - ${db.settings.name}`,
-            files: [file]
-          });
-          showToast('Pilih aplikasi PDF viewer pada menu berbagi.');
-          return;
-        }
+  const cloneImg = clone.querySelector('img');
+  if (cloneImg) {
+    cloneImg.removeAttribute('id');
+    cloneImg.classList.remove('thermal-logo-bw');
+    cloneImg.removeAttribute('onerror');
+    cloneImg.style.cssText = [
+      'display:block',
+      'width:136px',
+      'max-width:136px',
+      'max-height:96px',
+      'height:auto',
+      'object-fit:contain',
+      'margin:0 auto 6px auto'
+    ].join(';');
+    cloneImg.src = bwLogoSrc;
 
-        const url = URL.createObjectURL(blob);
-        const win = window.open(url, '_blank', 'noopener');
-        if (!win) {
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showToast('PDF diunduh. Buka dari notifikasi / folder Download di PDF viewer.');
-        }
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-        showToast('Gagal membuat PDF. Coba tombol Cetak Nota 80mm.', 'error');
-      } finally {
-        if (viewBtn) viewBtn.disabled = false;
-        if (shareBtn) shareBtn.disabled = false;
-      }
+    if (!cloneImg.complete) {
+      await new Promise((res) => {
+        cloneImg.onload = res;
+        cloneImg.onerror = res;
+      });
     }
+  }
+
+  stage.appendChild(clone);
+  document.body.appendChild(stage);
+
+  try {
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    const rect = clone.getBoundingClientRect();
+    const contentHeightPx = Math.max(rect.height, clone.scrollHeight);
+    const pageHeightMm = Math.max(95, Math.ceil(contentHeightPx * 0.264583) + 12);
+
+    const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
+    const fileName = `${safeNum}-80mm.pdf`;
+
+    const opt = {
+      margin: [3, 2, 3, 2],
+      filename: fileName,
+      image: { type: 'png', quality: 1 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: Math.ceil(stage.scrollWidth),
+        windowHeight: Math.ceil(contentHeightPx + 24),
+        logging: false
+      },
+      jsPDF: {
+        unit: 'mm',
+        format: [80, pageHeightMm],
+        orientation: 'portrait'
+      }
+    };
+
+    const blob = await window.html2pdf().set(opt).from(clone).outputPdf('blob');
+    const file = new File([blob], fileName, { type: 'application/pdf' });
+    return { blob, file, fileName };
+  } finally {
+    stage.remove();
+  }
+}
     function previewThermal(invId) {
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
