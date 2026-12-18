@@ -332,7 +332,7 @@
     }
 
     function getActiveLogoSrc() {
-      return db.settings.logoDataUrl || ./logo1.png?v=20261218-2;
+      return db.settings.logoDataUrl || DEFAULT_LOGO_PATH;
     }
 
     function handleLogoFallback(imgEl) {
@@ -1803,7 +1803,7 @@
           callback(src);
         }
       };
-      img.onerror = () => callback(logo2.png);
+      img.onerror = () => callback(FALLBACK_LOGO_SVG);
       img.src = src;
     }
 
@@ -1952,8 +1952,8 @@
         background_color: '#0f172a',
         theme_color: '#0f172a',
         icons: [
-          { src: logo2.png, sizes: '192x192', type: 'image/svg+xml' },
-          { src: logo2.png, sizes: '512x512', type: 'image/svg+xml' }
+          { src: FALLBACK_LOGO_SVG, sizes: '192x192', type: 'image/svg+xml' },
+          { src: FALLBACK_LOGO_SVG, sizes: '512x512', type: 'image/svg+xml' }
         ]
       };
       const link = document.createElement('link');
