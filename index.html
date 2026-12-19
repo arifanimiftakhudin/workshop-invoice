@@ -10,6 +10,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NWProject Workshop" />
 
+  <!-- Favicon & Apple Touch Icon (diperbarui dinamis saat logo diganti) -->
+  <link id="faviconLink" rel="icon" type="image/png" href="logo1.png?v=20261219" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="logo1.png?v=20261219" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -136,7 +140,7 @@
     <!-- Brand Header -->
     <div class="p-4 border-b border-slate-800 flex items-center gap-3">
       <div class="w-12 h-12 rounded-xl bg-black border border-amberbrand-500/40 overflow-hidden shrink-0 flex items-center justify-center">
-        <img id="sidebarLogoImg" src="logo1.png" alt="Logo Workshop" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
+        <img id="sidebarLogoImg" src="logo1.png?v=20261219" alt="Logo Workshop" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
       </div>
       <div class="min-w-0 flex-1">
         <h1 id="sidebarBizName" class="text-xs font-extrabold leading-tight text-amberbrand-400 line-clamp-2">WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI</h1>
@@ -265,11 +269,12 @@
 
   <script>
     // =========================================================
-    // KONFIGURASI UTAMA & DATA AWAL 100% KOSONG (VERSI BERSIH V2)
+    // KONFIGURASI UTAMA & DATA AWAL 100% KOSONG (VERSI BERSIH V3)
     // =========================================================
     const STORAGE_KEY = 'nwproject_workshop_clean_v2';
     const THEME_KEY = 'nwproject_theme_v2';
     const DEFAULT_LOGO_PATH = 'logo1.png';
+    const LOGO_CACHE_BUSTER = '20261219_v3';
 
     const COMPLAINT_PRESETS = [
       'Mesin brebet / susah starter',
@@ -302,7 +307,8 @@
         address: '',
         defaultWarrantyNote: 'Garansi berlaku sesuai masa yang tertera & segel tidak rusak.',
         footerNote: 'Terima kasih atas kepercayaan Anda!',
-        logoDataUrl: ''
+        logoDataUrl: '',
+        logoVersion: 1
       },
       customers: [],
       items: [],
@@ -323,6 +329,7 @@
     let dashboardChartInstance = null;
     let deferredInstallPrompt = null;
     let thermalBwLogoCache = '';
+    let thermalBwLogoKey = '';
 
     function loadData() {
       try {
@@ -352,7 +359,9 @@
     }
 
     function getActiveLogoSrc() {
-      return db.settings.logoDataUrl || DEFAULT_LOGO_PATH;
+      if (db.settings.logoDataUrl) return db.settings.logoDataUrl;
+      const ver = db.settings.logoVersion || 1;
+      return `${DEFAULT_LOGO_PATH}?v=${LOGO_CACHE_BUSTER}_${ver}`;
     }
 
     function handleLogoFallback(imgEl) {
@@ -362,16 +371,26 @@
     }
 
     function syncBrandUI() {
+      const src = getActiveLogoSrc();
       const logoImg = document.getElementById('sidebarLogoImg');
       if (logoImg) {
         logoImg.dataset.fallbackApplied = '0';
-        logoImg.src = getActiveLogoSrc();
+        logoImg.src = src;
       }
+      const favicon = document.getElementById('faviconLink');
+      const appleIcon = document.getElementById('appleTouchIcon');
+      if (favicon) favicon.href = src;
+      if (appleIcon) appleIcon.href = src;
+
       const nameEl = document.getElementById('sidebarBizName');
       const subEl = document.getElementById('sidebarBizSub');
       if (nameEl) nameEl.textContent = db.settings.name || defaultData.settings.name;
       if (subEl) subEl.textContent = db.settings.subName || defaultData.settings.subName;
-      thermalBwLogoCache = '';
+
+      if (thermalBwLogoKey !== src) {
+        thermalBwLogoCache = '';
+        thermalBwLogoKey = '';
+      }
     }
 
     // =========================================================
@@ -1308,6 +1327,9 @@
                   <i class="fa-solid fa-upload mr-1.5"></i> Upload Logo PNG/JPG
                   <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(event)" class="hidden" />
                 </label>
+                <button onclick="forceRefreshLogoCache()" class="w-full px-4 py-2 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100">
+                  <i class="fa-solid fa-arrows-rotate mr-1.5"></i> Paksa Muat Ulang Logo (Clear Cache)
+                </button>
                 <button onclick="resetDefaultLogo()" class="w-full px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                   <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset ke Logo Asli
                 </button>
@@ -1356,16 +1378,40 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         db.settings.logoDataUrl = e.target.result;
+        db.settings.logoVersion = (Number(db.settings.logoVersion) || 1) + 1;
+        thermalBwLogoCache = '';
+        thermalBwLogoKey = '';
         saveData();
+        updateManifestIcon();
         renderCurrentView();
         showToast('Logo berhasil diperbarui.');
       };
       reader.readAsDataURL(file);
     }
 
+    async function forceRefreshLogoCache() {
+      db.settings.logoVersion = Date.now();
+      thermalBwLogoCache = '';
+      thermalBwLogoKey = '';
+      if ('caches' in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        } catch (e) {}
+      }
+      saveData();
+      updateManifestIcon();
+      renderCurrentView();
+      showToast('Cache logo dibersihkan & dimuat ulang.');
+    }
+
     function resetDefaultLogo() {
       db.settings.logoDataUrl = '';
+      db.settings.logoVersion = Date.now();
+      thermalBwLogoCache = '';
+      thermalBwLogoKey = '';
       saveData();
+      updateManifestIcon();
       renderCurrentView();
       showToast('Logo dikembalikan ke logo asli.');
     }
@@ -1397,6 +1443,7 @@
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
           };
           saveData();
+          updateManifestIcon();
           renderCurrentView();
           showToast('Backup JSON berhasil dipulihkan.');
         } catch (err) {
@@ -1906,10 +1953,10 @@
     }
 
     // =========================================================
-    // NOTA CETAK THERMAL 80MM + PREVIEW TAB & SHARE PDF
+    // NOTA CETAK THERMAL 80MM + PDF (VIEW / DOWNLOAD / SHARE APP)
     // =========================================================
     function convertLogoToThermalBW(src, callback) {
-      if (thermalBwLogoCache) return callback(thermalBwLogoCache);
+      if (thermalBwLogoCache && thermalBwLogoKey === src) return callback(thermalBwLogoCache);
       const img = new Image();
       if (!src.startsWith('data:') && !src.startsWith('blob:')) img.crossOrigin = 'anonymous';
       img.onload = () => {
@@ -1932,6 +1979,7 @@
           }
           ctx.putImageData(imageData, 0, 0);
           thermalBwLogoCache = canvas.toDataURL('image/png');
+          thermalBwLogoKey = src;
           callback(thermalBwLogoCache);
         } catch (e) {
           callback(src);
@@ -2064,9 +2112,7 @@
           if (win.document.body && win.document.body.innerHTML.trim() !== '') {
             return true;
           }
-        } catch (e) {
-          // Lanjut ke fallback Blob URL
-        }
+        } catch (e) {}
       }
 
       try {
@@ -2139,8 +2185,9 @@
         };
 
         const blob = await window.html2pdf().set(opt).from(clone).outputPdf('blob');
-        const file = new File([blob], fileName, { type: 'application/pdf' });
-        return { blob, file, fileName };
+        const pdfBlob = new Blob([blob], { type: 'application/pdf' });
+        const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+        return { blob: pdfBlob, file, fileName };
       } finally {
         stage.remove();
       }
@@ -2150,19 +2197,27 @@
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
 
-      const viewBtn = document.getElementById('btnViewPdf');
-      const shareBtn = document.getElementById('btnSharePdf');
-      if (viewBtn) viewBtn.disabled = true;
-      if (shareBtn) shareBtn.disabled = true;
+      const btns = ['btnViewPdf', 'btnDownloadPdf', 'btnSharePdf'].map(id => document.getElementById(id)).filter(Boolean);
+      btns.forEach(b => { b.disabled = true; });
 
       try {
         if (mode === 'view') {
+          if (typeof window.html2pdf === 'function') {
+            try {
+              const { blob } = await generateThermalPdfFile(inv);
+              const pdfUrl = URL.createObjectURL(blob);
+              const win = window.open(pdfUrl, '_blank');
+              setTimeout(() => URL.revokeObjectURL(pdfUrl), 120000);
+              if (win) {
+                showToast('PDF nota dibuka di tab baru.');
+                return;
+              }
+            } catch (e) {}
+          }
           const opened = openNotaPreviewTab(inv);
           if (!opened) {
-            showToast('Pop-up diblokir browser. Izinkan pop-up atau pakai Cetak Nota 80mm.', 'info');
-            return;
+            showToast('Pop-up diblokir. Pakai tombol Unduh PDF lalu buka di aplikasi printer/PDF.', 'info');
           }
-          showToast('Tab pratinjau nota dibuka (tanpa download otomatis).', 'info');
           return;
         }
 
@@ -2171,23 +2226,44 @@
           return;
         }
 
-        const { file, fileName } = await generateThermalPdfFile(inv);
+        const { blob, file, fileName } = await generateThermalPdfFile(inv);
+
+        if (mode === 'download') {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          showToast(`PDF ${fileName} diunduh. Buka dari aplikasi Print Label / Thermal Printing.`);
+          return;
+        }
+
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             title: fileName,
             text: `Nota ${inv.number} - ${db.settings.name}`,
             files: [file]
           });
-          showToast('Menu berbagi PDF dibuka.');
+          showToast('Pilih aplikasi Print Label / Thermal Printing / PDF Viewer.');
         } else {
-          showToast('Browser ini belum mendukung share file PDF langsung.', 'info');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          showToast('Share file tidak didukung; PDF diunduh untuk dibuka aplikasi lain.', 'info');
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-        showToast('Aksi PDF dibatalkan atau gagal. Coba Cetak Nota 80mm.', 'error');
+        showToast('Gagal memproses PDF. Coba Unduh PDF atau Cetak Nota 80mm.', 'error');
       } finally {
-        if (viewBtn) viewBtn.disabled = false;
-        if (shareBtn) shareBtn.disabled = false;
+        btns.forEach(b => { b.disabled = false; });
       }
     }
 
@@ -2252,8 +2328,11 @@
             <button id="btnViewPdf" onclick="handleInvoicePdf('${inv.id}', 'view')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
               <i class="fa-solid fa-file-pdf mr-1"></i> Lihat PDF
             </button>
+            <button id="btnDownloadPdf" onclick="handleInvoicePdf('${inv.id}', 'download')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-800 text-white">
+              <i class="fa-solid fa-download mr-1"></i> Unduh PDF
+            </button>
             <button id="btnSharePdf" onclick="handleInvoicePdf('${inv.id}', 'share')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950">
-              <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Buka / Share PDF
+              <i class="fa-solid fa-share-nodes mr-1"></i> Buka di App Printer
             </button>
             <button onclick="copyThermalReceipt('${inv.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
               <i class="fa-brands fa-whatsapp mr-1"></i> Salin Teks Struk
@@ -2308,7 +2387,11 @@
     // =========================================================
     // PWA (DYNAMIC MANIFEST, INLINE SERVICE WORKER & PANDUAN)
     // =========================================================
-    function initPWA() {
+    function updateManifestIcon() {
+      const existing = document.getElementById('dynamicManifestLink');
+      if (existing) existing.remove();
+
+      const iconUrl = db.settings.logoDataUrl || new URL(`${DEFAULT_LOGO_PATH}?v=${LOGO_CACHE_BUSTER}_${db.settings.logoVersion || 1}`, window.location.href).href;
       const manifest = {
         name: 'WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI by NWProject',
         short_name: 'NWProject',
@@ -2318,20 +2401,31 @@
         background_color: '#0f172a',
         theme_color: '#0f172a',
         icons: [
-          { src: FALLBACK_LOGO_SVG, sizes: '192x192', type: 'image/svg+xml' },
-          { src: FALLBACK_LOGO_SVG, sizes: '512x512', type: 'image/svg+xml' }
+          { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }
         ]
       };
       const link = document.createElement('link');
+      link.id = 'dynamicManifestLink';
       link.rel = 'manifest';
       link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
       document.head.appendChild(link);
+    }
+
+    function initPWA() {
+      updateManifestIcon();
 
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
         const swCode = `
           self.addEventListener('install', () => self.skipWaiting());
           self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+          self.addEventListener('fetch', (e) => {
+            if (e.request.url.includes('logo1.png')) {
+              e.respondWith(fetch(e.request, { cache: 'reload' }).catch(() => caches.match(e.request)));
+              return;
+            }
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
         `;
         try {
           const blob = new Blob([swCode], { type: 'application/javascript' });
