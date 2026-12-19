@@ -10,11 +10,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NWProject Workshop" />
 
-  <!-- Favicon & Apple Touch Icon -->
   <link id="faviconLink" rel="icon" type="image/png" href="logo1.png?v=20261219_v4" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="logo1.png?v=20261219_v4" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -26,115 +24,50 @@
             mono: ['"Courier New"', 'Courier', 'monospace']
           },
           colors: {
-            navy: {
-              800: '#1e293b',
-              900: '#0f172a',
-              950: '#020617'
-            },
-            amberbrand: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706'
-            }
+            navy: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+            amberbrand: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
           }
         }
       }
     };
   </script>
 
-  <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Chart.js & HTML2PDF -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <style>
-    html, body {
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Filter Hitam Putih Kontras Tinggi untuk Logo Thermal 80mm */
-    .thermal-logo-bw {
-      filter: grayscale(100%) contrast(220%) brightness(110%);
-    }
-
-    /* Tampilan Pratinjau Struk Thermal */
+    html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .thermal-logo-bw { filter: grayscale(100%) contrast(220%) brightness(110%); }
     .thermal-paper {
-      width: 100%;
-      max-width: 80mm;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #000000;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 11px;
-      line-height: 1.35;
-      padding: 4mm 3mm;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
-      border-radius: 4px;
+      width: 100%; max-width: 80mm; margin: 0 auto; background: #ffffff; color: #000000;
+      font-family: 'Courier New', Courier, monospace; font-size: 11px; line-height: 1.35;
+      padding: 4mm 3mm; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18); border-radius: 4px;
     }
-
-    .thermal-dashed {
-      border-top: 1px dashed #000000;
-      margin: 6px 0;
-    }
-
-    @page {
-      size: 80mm auto;
-      margin: 2mm;
-    }
-
+    .thermal-dashed { border-top: 1px dashed #000000; margin: 6px 0; }
+    @page { size: 80mm auto; margin: 2mm; }
     @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #thermalPrintArea, #thermalPrintArea * {
-        visibility: visible !important;
-      }
+      body * { visibility: hidden !important; }
+      #thermalPrintArea, #thermalPrintArea * { visibility: visible !important; }
       #thermalPrintArea {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        right: 0 !important;
-        width: 76mm !important;
-        max-width: 80mm !important;
-        margin: 0 auto !important;
-        padding: 1mm 2mm !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        font-family: 'Courier New', Courier, monospace !important;
-        font-size: 11px !important;
+        position: fixed !important; left: 0 !important; top: 0 !important; right: 0 !important;
+        width: 76mm !important; max-width: 80mm !important; margin: 0 auto !important;
+        padding: 1mm 2mm !important; background: #ffffff !important; color: #000000 !important;
+        box-shadow: none !important; border-radius: 0 !important;
+        font-family: 'Courier New', Courier, monospace !important; font-size: 11px !important;
       }
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
     }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.5);
-      border-radius: 9999px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen">
 
-  <!-- Backdrop Mobile Sidebar -->
   <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
 
-  <!-- Sidebar Drawer -->
   <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 bg-navy-900 text-slate-100 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col border-r border-slate-800">
     <div class="p-4 border-b border-slate-800 flex items-center gap-3">
       <div class="w-12 h-12 rounded-xl bg-black border border-amberbrand-500/40 overflow-hidden shrink-0 flex items-center justify-center">
@@ -144,121 +77,56 @@
         <h1 id="sidebarBizName" class="text-xs font-extrabold leading-tight text-amberbrand-400 line-clamp-2">WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI</h1>
         <p id="sidebarBizSub" class="text-[11px] text-slate-400 font-medium truncate">by NWProject</p>
       </div>
-      <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+      <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
     <nav class="flex-1 overflow-y-auto p-3 space-y-1">
-      <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
-        <span>Dashboard</span>
-      </button>
-      <button data-nav="invoices" onclick="navigate('invoices')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i>
-        <span>Faktur / Nota</span>
-      </button>
-      <button data-nav="quotes" onclick="navigate('quotes')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-file-signature w-5 text-center"></i>
-        <span>Penawaran</span>
-      </button>
-      <button data-nav="customers" onclick="navigate('customers')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-users w-5 text-center"></i>
-        <span>Pelanggan</span>
-      </button>
-      <button data-nav="items" onclick="navigate('items')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i>
-        <span>Katalog Jasa & Part</span>
-      </button>
-      <button data-nav="expenses" onclick="navigate('expenses')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-receipt w-5 text-center"></i>
-        <span>Pengeluaran</span>
-      </button>
-      <button data-nav="reports" onclick="navigate('reports')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-chart-line w-5 text-center"></i>
-        <span>Laporan</span>
-      </button>
-      <button data-nav="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
-        <i class="fa-solid fa-gear w-5 text-center"></i>
-        <span>Pengaturan & Logo</span>
-      </button>
+      <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-chart-pie w-5 text-center"></i><span>Dashboard</span></button>
+      <button data-nav="invoices" onclick="navigate('invoices')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i><span>Faktur / Nota</span></button>
+      <button data-nav="quotes" onclick="navigate('quotes')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-file-signature w-5 text-center"></i><span>Penawaran</span></button>
+      <button data-nav="customers" onclick="navigate('customers')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-users w-5 text-center"></i><span>Pelanggan</span></button>
+      <button data-nav="items" onclick="navigate('items')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i><span>Katalog Jasa & Part</span></button>
+      <button data-nav="expenses" onclick="navigate('expenses')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-receipt w-5 text-center"></i><span>Pengeluaran</span></button>
+      <button data-nav="reports" onclick="navigate('reports')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-chart-line w-5 text-center"></i><span>Laporan</span></button>
+      <button data-nav="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-gear w-5 text-center"></i><span>Pengaturan & Logo</span></button>
     </nav>
 
     <div class="p-3 border-t border-slate-800 space-y-2">
-      <button id="pwaInstallBtnSidebar" onclick="triggerPwaInstall()" class="hidden w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950 transition-colors">
-        <i class="fa-solid fa-download"></i>
-        <span>Pasang Aplikasi</span>
-      </button>
-      <button onclick="toggleDarkMode()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors">
-        <span class="flex items-center gap-2">
-          <i id="themeIconSidebar" class="fa-solid fa-moon text-amberbrand-400"></i>
-          <span id="themeLabelSidebar">Mode Gelap</span>
-        </span>
-        <span class="w-8 h-4 rounded-full bg-slate-600 dark:bg-amberbrand-500 relative inline-block transition-colors">
-          <span class="w-3 h-3 rounded-full bg-white absolute top-0.5 left-0.5 dark:left-4 transition-all"></span>
-        </span>
+      <button id="pwaInstallBtnSidebar" onclick="triggerPwaInstall()" class="hidden w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950"><i class="fa-solid fa-download"></i><span>Pasang Aplikasi</span></button>
+      <button onclick="toggleDarkMode()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200">
+        <span class="flex items-center gap-2"><i id="themeIconSidebar" class="fa-solid fa-moon text-amberbrand-400"></i><span id="themeLabelSidebar">Mode Gelap</span></span>
+        <span class="w-8 h-4 rounded-full bg-slate-600 dark:bg-amberbrand-500 relative inline-block"><span class="w-3 h-3 rounded-full bg-white absolute top-0.5 left-0.5 dark:left-4 transition-all"></span></span>
       </button>
     </div>
   </aside>
 
-  <!-- Main Content Shell -->
   <div class="lg:pl-72 flex flex-col min-h-screen pb-20 lg:pb-6">
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-        <h2 id="pageTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">Dashboard</h2>
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-bars"></i></button>
+        <h2 id="pageTitle" class="text-base sm:text-lg font-bold truncate">Dashboard</h2>
       </div>
-
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openPwaGuideModal()" title="Panduan Pasang Aplikasi" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-          <span>Install PWA</span>
-        </button>
-        <button onclick="toggleDarkMode()" title="Ganti Mode Gelap/Terang" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amberbrand-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-          <i id="themeIconHeader" class="fa-solid fa-moon"></i>
-        </button>
-        <button onclick="openInvoiceModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950 shadow-sm transition-colors">
-          <i class="fa-solid fa-plus"></i>
-          <span class="hidden sm:inline">Faktur Baru</span>
-        </button>
+        <button onclick="openPwaGuideModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-mobile-screen-button"></i><span>Install PWA</span></button>
+        <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-amberbrand-400"><i id="themeIconHeader" class="fa-solid fa-moon"></i></button>
+        <button onclick="openInvoiceModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950"><i class="fa-solid fa-plus"></i><span class="hidden sm:inline">Faktur Baru</span></button>
       </div>
     </header>
-
     <main id="appMain" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto"></main>
   </div>
 
-  <!-- Bottom Navigation Bar (Mobile) -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
-    <button data-mnav="dashboard" onclick="navigate('dashboard')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
-      <i class="fa-solid fa-chart-pie text-sm mb-0.5"></i>
-      <span>Beranda</span>
-    </button>
-    <button data-mnav="invoices" onclick="navigate('invoices')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
-      <i class="fa-solid fa-file-invoice-dollar text-sm mb-0.5"></i>
-      <span>Faktur</span>
-    </button>
-    <button data-mnav="reports" onclick="navigate('reports')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
-      <i class="fa-solid fa-chart-line text-sm mb-0.5"></i>
-      <span>Laporan</span>
-    </button>
-    <button data-mnav="items" onclick="navigate('items')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
-      <i class="fa-solid fa-screwdriver-wrench text-sm mb-0.5"></i>
-      <span>Katalog</span>
-    </button>
-    <button data-mnav="settings" onclick="navigate('settings')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
-      <i class="fa-solid fa-gear text-sm mb-0.5"></i>
-      <span>Atur</span>
-    </button>
+    <button data-mnav="dashboard" onclick="navigate('dashboard')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"><i class="fa-solid fa-chart-pie text-sm mb-0.5"></i><span>Beranda</span></button>
+    <button data-mnav="invoices" onclick="navigate('invoices')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"><i class="fa-solid fa-file-invoice-dollar text-sm mb-0.5"></i><span>Faktur</span></button>
+    <button data-mnav="reports" onclick="navigate('reports')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"><i class="fa-solid fa-chart-line text-sm mb-0.5"></i><span>Laporan</span></button>
+    <button data-mnav="items" onclick="navigate('items')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"><i class="fa-solid fa-screwdriver-wrench text-sm mb-0.5"></i><span>Katalog</span></button>
+    <button data-mnav="settings" onclick="navigate('settings')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"><i class="fa-solid fa-gear text-sm mb-0.5"></i><span>Atur</span></button>
   </nav>
 
-  <!-- Generic Modal Container -->
   <div id="modalRoot" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
     <div id="modalContent" class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[92vh] flex flex-col"></div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastRoot" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
   <script>
@@ -268,14 +136,9 @@
     const LOGO_CACHE_BUSTER = '20261219_v4';
 
     const COMPLAINT_PRESETS = [
-      'Mesin brebet / susah starter',
-      'CVT gredek / tarikan berat',
-      'Rem blong / bunyi mencicit',
-      'Ganti oli & servis berkala',
-      'Mati total / tidak ada daya',
-      'Layar blank / bergaris',
-      'Cepat panas / drop baterai',
-      'Korslet / bau terbakar'
+      'Mesin brebet / susah starter', 'CVT gredek / tarikan berat', 'Rem blong / bunyi mencicit',
+      'Ganti oli & servis berkala', 'Mati total / tidak ada daya', 'Layar blank / bergaris',
+      'Cepat panas / drop baterai', 'Korslet / bau terbakar'
     ];
 
     const FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
@@ -284,8 +147,6 @@
         <circle cx="100" cy="100" r="82" fill="none" stroke="#f59e0b" stroke-width="6"/>
         <path d="M62 66 L78 44 L100 60 L122 44 L138 66 L132 82 L68 82 Z" fill="#f59e0b"/>
         <path d="M68 128 L132 96" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="68" cy="128" r="14" fill="#94a3b8"/>
-        <circle cx="132" cy="96" r="12" fill="#f59e0b"/>
         <text x="100" y="164" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-weight="bold" font-size="14">WORKSHOP NWPROJECT</text>
       </svg>
     `);
@@ -294,25 +155,15 @@
       settings: {
         name: 'WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI',
         subName: 'by NWProject',
-        phone: '',
-        address: '',
-        paperSize: 'auto',
+        phone: '', address: '', paperSize: 'auto',
         defaultWarrantyNote: 'Garansi berlaku sesuai masa yang tertera & segel tidak rusak.',
         footerNote: 'Terima kasih atas kepercayaan Anda!',
-        logoDataUrl: '',
-        logoVersion: 1
+        logoDataUrl: '', logoVersion: 1
       },
-      customers: [],
-      items: [],
-      invoices: [],
-      quotes: [],
-      expenses: []
+      customers: [], items: [], invoices: [], quotes: [], expenses: []
     };
 
-    function cloneObj(obj) {
-      if (typeof structuredClone === 'function') return structuredClone(obj);
-      return JSON.parse(JSON.stringify(obj));
-    }
+    function cloneObj(obj) { return typeof structuredClone === 'function' ? structuredClone(obj) : JSON.parse(JSON.stringify(obj)); }
 
     let db = loadData();
     let currentView = 'dashboard';
@@ -322,38 +173,32 @@
     let deferredInstallPrompt = null;
     let thermalBwLogoCache = '';
     let thermalBwLogoKey = '';
+    let pdfBusy = false;
 
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneObj(defaultData);
-        const parsed = JSON.parse(raw);
+        const p = JSON.parse(raw);
         return {
-          settings: { ...defaultData.settings, ...(parsed.settings || {}) },
-          customers: Array.isArray(parsed.customers) ? parsed.customers : [],
-          items: Array.isArray(parsed.items) ? parsed.items : [],
-          invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
-          quotes: Array.isArray(parsed.quotes) ? parsed.quotes : [],
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          settings: { ...defaultData.settings, ...(p.settings || {}) },
+          customers: Array.isArray(p.customers) ? p.customers : [],
+          items: Array.isArray(p.items) ? p.items : [],
+          invoices: Array.isArray(p.invoices) ? p.invoices : [],
+          quotes: Array.isArray(p.quotes) ? p.quotes : [],
+          expenses: Array.isArray(p.expenses) ? p.expenses : []
         };
-      } catch (e) {
-        return cloneObj(defaultData);
-      }
+      } catch (e) { return cloneObj(defaultData); }
     }
 
     function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        syncBrandUI();
-      } catch (e) {
-        showToast('Penyimpanan browser penuh. Gunakan Export JSON.', 'error');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); syncBrandUI(); }
+      catch (e) { showToast('Penyimpanan browser penuh. Gunakan Export JSON.', 'error'); }
     }
 
     function getActiveLogoSrc() {
       if (db.settings.logoDataUrl) return db.settings.logoDataUrl;
-      const ver = db.settings.logoVersion || 1;
-      return `${DEFAULT_LOGO_PATH}?v=${LOGO_CACHE_BUSTER}_${ver}`;
+      return `${DEFAULT_LOGO_PATH}?v=${LOGO_CACHE_BUSTER}_${db.settings.logoVersion || 1}`;
     }
 
     function handleLogoFallback(imgEl) {
@@ -365,24 +210,16 @@
     function syncBrandUI() {
       const src = getActiveLogoSrc();
       const logoImg = document.getElementById('sidebarLogoImg');
-      if (logoImg) {
-        logoImg.dataset.fallbackApplied = '0';
-        logoImg.src = src;
-      }
-      const favicon = document.getElementById('faviconLink');
-      const appleIcon = document.getElementById('appleTouchIcon');
-      if (favicon) favicon.href = src;
-      if (appleIcon) appleIcon.href = src;
-
-      const nameEl = document.getElementById('sidebarBizName');
-      const subEl = document.getElementById('sidebarBizSub');
-      if (nameEl) nameEl.textContent = db.settings.name || defaultData.settings.name;
-      if (subEl) subEl.textContent = db.settings.subName || defaultData.settings.subName;
-
-      if (thermalBwLogoKey !== src) {
-        thermalBwLogoCache = '';
-        thermalBwLogoKey = '';
-      }
+      if (logoImg) { logoImg.dataset.fallbackApplied = '0'; logoImg.src = src; }
+      const fav = document.getElementById('faviconLink');
+      const appIcon = document.getElementById('appleTouchIcon');
+      if (fav) fav.href = src;
+      if (appIcon) appIcon.href = src;
+      const n = document.getElementById('sidebarBizName');
+      const s = document.getElementById('sidebarBizSub');
+      if (n) n.textContent = db.settings.name || defaultData.settings.name;
+      if (s) s.textContent = db.settings.subName || defaultData.settings.subName;
+      if (thermalBwLogoKey !== src) { thermalBwLogoCache = ''; thermalBwLogoKey = ''; }
     }
 
     function initTheme() {
@@ -394,71 +231,38 @@
     function applyTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-
-      const iconHeader = document.getElementById('themeIconHeader');
-      const iconSidebar = document.getElementById('themeIconSidebar');
-      const labelSidebar = document.getElementById('themeLabelSidebar');
-
-      if (iconHeader) iconHeader.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-      if (iconSidebar) iconSidebar.className = isDark ? 'fa-solid fa-sun text-amberbrand-400' : 'fa-solid fa-moon text-amberbrand-400';
-      if (labelSidebar) labelSidebar.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
-
-      if (currentView === 'dashboard') {
-        setTimeout(renderDashboardChart, 20);
-      }
+      const ih = document.getElementById('themeIconHeader');
+      const isb = document.getElementById('themeIconSidebar');
+      const lsb = document.getElementById('themeLabelSidebar');
+      if (ih) ih.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      if (isb) isb.className = isDark ? 'fa-solid fa-sun text-amberbrand-400' : 'fa-solid fa-moon text-amberbrand-400';
+      if (lsb) lsb.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      if (currentView === 'dashboard') setTimeout(renderDashboardChart, 20);
     }
 
-    function toggleDarkMode() {
-      applyTheme(!document.documentElement.classList.contains('dark'));
-    }
-
-    function genId(prefix = 'id') {
-      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    }
-
-    function todayISO() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
-    function formatRp(num) {
-      return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
-    }
-
+    function toggleDarkMode() { applyTheme(!document.documentElement.classList.contains('dark')); }
+    function genId(p = 'id') { return `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; }
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function formatRp(num) { return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID'); }
     function formatDateID(iso) {
       if (!iso) return '-';
       const d = new Date(iso + 'T00:00:00');
-      if (isNaN(d.getTime())) return iso;
-      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      return isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
     }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
-    function getCustomerName(customerId) {
-      const c = db.customers.find(x => x.id === customerId);
-      return c ? c.name : 'Umum / Walk-in';
-    }
-
-    function getCustomerPhone(customerId) {
-      const c = db.customers.find(x => x.id === customerId);
-      return c ? (c.phone || '') : '';
-    }
+    function getCustomerName(id) { return db.customers.find(x => x.id === id)?.name || 'Umum / Walk-in'; }
+    function getCustomerPhone(id) { return db.customers.find(x => x.id === id)?.phone || ''; }
 
     function calcDocTotals(doc) {
-      const items = Array.isArray(doc.items) ? doc.items : [];
-      const subtotal = items.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
+      const subtotal = (doc.items || []).reduce((s, it) => s + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
       const discount = Math.max(0, Number(doc.discount) || 0);
       const afterDiscount = Math.max(0, subtotal - discount);
       const taxEnabled = Boolean(doc.taxEnabled);
       const taxRate = taxEnabled ? (Number(doc.taxRate) || 0) : 0;
       const taxAmount = taxEnabled ? (afterDiscount * taxRate / 100) : 0;
-      const total = afterDiscount + taxAmount;
-      return { subtotal, discount, afterDiscount, taxEnabled, taxRate, taxAmount, total };
+      return { subtotal, discount, afterDiscount, taxEnabled, taxRate, taxAmount, total: afterDiscount + taxAmount };
     }
 
     function generateDocNumber(type) {
@@ -485,56 +289,35 @@
       const root = document.getElementById('toastRoot');
       if (!root) return;
       const el = document.createElement('div');
-      const color = type === 'error'
-        ? 'bg-rose-600 text-white'
-        : type === 'info'
-          ? 'bg-slate-900 text-white dark:bg-slate-700'
-          : 'bg-emerald-600 text-white';
+      const color = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-900 text-white dark:bg-slate-700' : 'bg-emerald-600 text-white';
       el.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs font-semibold shadow-lg flex items-center gap-2 transition-all ${color}`;
       el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
       root.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-6px)';
-        setTimeout(() => el.remove(), 220);
-      }, 2800);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; setTimeout(() => el.remove(), 220); }, 3200);
     }
 
     function toggleSidebar(open) {
-      const sb = document.getElementById('sidebar');
-      const bd = document.getElementById('sidebarBackdrop');
-      if (!sb || !bd) return;
-      sb.classList.toggle('-translate-x-full', !open);
-      bd.classList.toggle('hidden', !open);
+      document.getElementById('sidebar')?.classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebarBackdrop')?.classList.toggle('hidden', !open);
     }
 
-    function navigate(view) {
-      currentView = view;
-      toggleSidebar(false);
-      renderCurrentView();
-    }
+    function navigate(view) { currentView = view; toggleSidebar(false); renderCurrentView(); }
 
     function updateActiveNav() {
       const titles = {
-        dashboard: 'Dashboard',
-        invoices: 'Faktur / Nota Service',
-        quotes: 'Penawaran / Estimasi',
-        customers: 'Data Pelanggan',
-        items: 'Katalog Jasa & Sparepart',
-        expenses: 'Catatan Pengeluaran',
-        reports: 'Laporan Keuangan',
-        settings: 'Pengaturan & Logo'
+        dashboard: 'Dashboard', invoices: 'Faktur / Nota Service', quotes: 'Penawaran / Estimasi',
+        customers: 'Data Pelanggan', items: 'Katalog Jasa & Sparepart', expenses: 'Catatan Pengeluaran',
+        reports: 'Laporan Keuangan', settings: 'Pengaturan & Logo'
       };
-      const titleEl = document.getElementById('pageTitle');
-      if (titleEl) titleEl.textContent = titles[currentView] || 'Dashboard';
-
+      const t = document.getElementById('pageTitle');
+      if (t) t.textContent = titles[currentView] || 'Dashboard';
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === currentView;
-        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${active ? 'bg-amberbrand-500 text-slate-950 shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${active ? 'bg-amberbrand-500 text-slate-950 shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
       });
       document.querySelectorAll('.mnav-btn').forEach(btn => {
         const active = btn.dataset.mnav === currentView;
-        btn.className = `mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition-colors ${active ? 'text-amberbrand-600 dark:text-amberbrand-400 bg-amber-50 dark:bg-amber-950/40' : 'text-slate-500 dark:text-slate-400'}`;
+        btn.className = `mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold ${active ? 'text-amberbrand-600 dark:text-amberbrand-400 bg-amber-50 dark:bg-amber-950/40' : 'text-slate-500 dark:text-slate-400'}`;
       });
     }
 
@@ -543,29 +326,23 @@
       const content = document.getElementById('modalContent');
       content.className = `w-full ${maxWidthClass} bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[92vh] flex flex-col`;
       content.innerHTML = html;
-      root.classList.remove('hidden');
-      root.classList.add('flex');
+      root.classList.remove('hidden'); root.classList.add('flex');
     }
 
     function closeModal() {
       const root = document.getElementById('modalRoot');
-      root.classList.add('hidden');
-      root.classList.remove('flex');
+      root.classList.add('hidden'); root.classList.remove('flex');
     }
 
     function confirmAction(message, onConfirm, confirmLabel = 'Ya, Hapus') {
       openModal(`
         <div class="p-6 text-center space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto text-xl">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-          </div>
-          <div class="space-y-1">
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Konfirmasi Tindakan</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(message)}</p>
-          </div>
-          <div class="flex items-center justify-center gap-2 pt-2">
-            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">Batal</button>
-            <button id="modalConfirmBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">${escapeHtml(confirmLabel)}</button>
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h3 class="text-base font-bold">Konfirmasi Tindakan</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(message)}</p>
+          <div class="flex justify-center gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">Batal</button>
+            <button id="modalConfirmBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white">${escapeHtml(confirmLabel)}</button>
           </div>
         </div>
       `, 'max-w-sm');
@@ -576,131 +353,52 @@
       updateActiveNav();
       const main = document.getElementById('appMain');
       if (!main) return;
-      switch (currentView) {
-        case 'dashboard': main.innerHTML = renderDashboardView(); renderDashboardChart(); break;
-        case 'invoices': main.innerHTML = renderInvoicesView(); break;
-        case 'quotes': main.innerHTML = renderQuotesView(); break;
-        case 'customers': main.innerHTML = renderCustomersView(); break;
-        case 'items': main.innerHTML = renderItemsView(); break;
-        case 'expenses': main.innerHTML = renderExpensesView(); break;
-        case 'reports': main.innerHTML = renderReportsView(); break;
-        case 'settings': main.innerHTML = renderSettingsView(); break;
-      }
+      const views = {
+        dashboard: () => { main.innerHTML = renderDashboardView(); renderDashboardChart(); },
+        invoices: () => { main.innerHTML = renderInvoicesView(); },
+        quotes: () => { main.innerHTML = renderQuotesView(); },
+        customers: () => { main.innerHTML = renderCustomersView(); },
+        items: () => { main.innerHTML = renderItemsView(); },
+        expenses: () => { main.innerHTML = renderExpensesView(); },
+        reports: () => { main.innerHTML = renderReportsView(); },
+        settings: () => { main.innerHTML = renderSettingsView(); }
+      };
+      (views[currentView] || views.dashboard)();
     }
 
     function renderDashboardView() {
-      const totalPaid = db.invoices.filter(i => i.status === 'Lunas').reduce((s, i) => s + calcDocTotals(i).total, 0);
-      const totalUnpaid = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses').reduce((s, i) => s + calcDocTotals(i).total, 0);
-      const totalExpense = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      const netCash = totalPaid - totalExpense;
-
+      const paid = db.invoices.filter(i => i.status === 'Lunas').reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const unpaid = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses').reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const expense = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const net = paid - expense;
       return `
         <div class="space-y-5">
           <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-slate-800 to-navy-900 text-white p-5 sm:p-6 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amberbrand-400">
-                <i class="fa-solid fa-bolt"></i> Siap Digunakan
-              </span>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amberbrand-400"><i class="fa-solid fa-bolt"></i> Siap Digunakan</span>
               <h3 class="text-lg sm:text-xl font-extrabold">${escapeHtml(db.settings.name)}</h3>
               <p class="text-xs sm:text-sm text-slate-300">${escapeHtml(db.settings.subName)} — Bengkel & Service Elektronik Ringan</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
-              <button onclick="openInvoiceModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950 flex items-center gap-2">
-                <i class="fa-solid fa-plus"></i> Buat Faktur
-              </button>
-              <button onclick="navigate('reports')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white flex items-center gap-2">
-                <i class="fa-solid fa-chart-line"></i> Laporan
-              </button>
+              <button onclick="openInvoiceModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950"><i class="fa-solid fa-plus mr-1"></i> Buat Faktur</button>
+              <button onclick="navigate('reports')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 text-white"><i class="fa-solid fa-chart-line mr-1"></i> Laporan</button>
             </div>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pemasukan Lunas</span>
-                <span class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-wallet"></i></span>
-              </div>
-              <p class="text-xl font-extrabold text-slate-900 dark:text-white">${formatRp(totalPaid)}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${db.invoices.filter(i => i.status === 'Lunas').length} nota lunas</p>
-            </div>
-
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Piutang / Proses</span>
-                <span class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-clock"></i></span>
-              </div>
-              <p class="text-xl font-extrabold text-slate-900 dark:text-white">${formatRp(totalUnpaid)}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses').length} nota berjalan</p>
-            </div>
-
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pengeluaran</span>
-                <span class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-down"></i></span>
-              </div>
-              <p class="text-xl font-extrabold text-slate-900 dark:text-white">${formatRp(totalExpense)}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${db.expenses.length} catatan belanja</p>
-            </div>
-
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Arus Kas Bersih</span>
-                <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></span>
-              </div>
-              <p class="text-xl font-extrabold ${netCash < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}">${formatRp(netCash)}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Pemasukan - Pengeluaran</p>
-            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><span class="text-xs text-slate-500">Pemasukan Lunas</span><p class="text-xl font-extrabold mt-2">${formatRp(paid)}</p></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><span class="text-xs text-slate-500">Piutang / Proses</span><p class="text-xl font-extrabold mt-2">${formatRp(unpaid)}</p></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><span class="text-xs text-slate-500">Pengeluaran</span><p class="text-xl font-extrabold mt-2">${formatRp(expense)}</p></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><span class="text-xs text-slate-500">Arus Kas Bersih</span><p class="text-xl font-extrabold mt-2 ${net < 0 ? 'text-rose-600' : ''}">${formatRp(net)}</p></div>
           </div>
-
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col">
-              <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Ringkasan Arus Kas</h4>
-              <div class="relative h-56 w-full flex-1">
-                <canvas id="dashboardChart"></canvas>
-              </div>
-            </div>
-
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><h4 class="text-sm font-bold mb-3">Ringkasan Arus Kas</h4><div class="relative h-56 w-full"><canvas id="dashboardChart"></canvas></div></div>
             <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-              <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Nota Service Terbaru</h4>
-                <button onclick="navigate('invoices')" class="text-xs font-semibold text-amberbrand-600 dark:text-amberbrand-400 hover:underline">Lihat Semua</button>
-              </div>
+              <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between"><h4 class="text-sm font-bold">Nota Service Terbaru</h4><button onclick="navigate('invoices')" class="text-xs font-semibold text-amberbrand-600">Lihat Semua</button></div>
               <div class="overflow-x-auto w-full">
                 <table class="w-full text-sm min-w-[580px]">
-                  <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
-                    <tr>
-                      <th class="text-left px-5 py-3 font-semibold">No. Nota</th>
-                      <th class="text-left px-5 py-3 font-semibold">Pelanggan</th>
-                      <th class="text-left px-5 py-3 font-semibold">Unit / Perangkat</th>
-                      <th class="text-left px-5 py-3 font-semibold">Status</th>
-                      <th class="text-right px-5 py-3 font-semibold">Total</th>
-                    </tr>
-                  </thead>
+                  <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] uppercase"><tr><th class="text-left px-5 py-3">No. Nota</th><th class="text-left px-5 py-3">Pelanggan</th><th class="text-left px-5 py-3">Unit</th><th class="text-left px-5 py-3">Status</th><th class="text-right px-5 py-3">Total</th></tr></thead>
                   <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    ${db.invoices.length === 0 ? `
-                      <tr>
-                        <td colspan="5" class="px-6 py-12 text-center">
-                          <div class="max-w-sm mx-auto space-y-2.5">
-                            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-lg">
-                              <i class="fa-solid fa-file-invoice-dollar"></i>
-                            </div>
-                            <p class="text-sm font-bold text-slate-900 dark:text-white">Belum ada nota service</p>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">Data awal 100% kosong. Mulai buat faktur pertama Anda untuk bengkel atau elektronik ringan.</p>
-                            <button onclick="openInvoiceModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950">
-                              <i class="fa-solid fa-plus"></i> Buat Faktur Pertama
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ` : db.invoices.slice(0, 5).map(inv => `
-                      <tr onclick="previewThermal('${inv.id}')" class="hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition-colors">
-                        <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(inv.number)}</td>
-                        <td class="px-5 py-3.5 text-slate-700 dark:text-slate-300">${escapeHtml(getCustomerName(inv.customerId))}</td>
-                        <td class="px-5 py-3.5 text-slate-600 dark:text-slate-400">${escapeHtml(inv.unit || '-')}</td>
-                        <td class="px-5 py-3.5 whitespace-nowrap">${statusBadge(inv.status)}</td>
-                        <td class="px-5 py-3.5 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">${formatRp(calcDocTotals(inv).total)}</td>
-                      </tr>
-                    `).join('')}
+                    ${db.invoices.length === 0 ? `<tr><td colspan="5" class="px-6 py-12 text-center text-xs text-slate-500">Belum ada nota service.</td></tr>` : db.invoices.slice(0, 5).map(inv => `<tr onclick="previewThermal('${inv.id}')" class="hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer"><td class="px-5 py-3.5 font-bold">${escapeHtml(inv.number)}</td><td class="px-5 py-3.5">${escapeHtml(getCustomerName(inv.customerId))}</td><td class="px-5 py-3.5">${escapeHtml(inv.unit || '-')}</td><td class="px-5 py-3.5">${statusBadge(inv.status)}</td><td class="px-5 py-3.5 text-right font-bold">${formatRp(calcDocTotals(inv).total)}</td></tr>`).join('')}
                   </tbody>
                 </table>
               </div>
@@ -711,137 +409,37 @@
     }
 
     function renderDashboardChart() {
-      const canvas = document.getElementById('dashboardChart');
-      if (!canvas || typeof Chart === 'undefined') return;
+      const c = document.getElementById('dashboardChart');
+      if (!c || typeof Chart === 'undefined') return;
       if (dashboardChartInstance) dashboardChartInstance.destroy();
-      const isDark = document.documentElement.classList.contains('dark');
-      const totalPaid = db.invoices.filter(i => i.status === 'Lunas').reduce((s, i) => s + calcDocTotals(i).total, 0);
-      const totalUnpaid = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses').reduce((s, i) => s + calcDocTotals(i).total, 0);
-      const totalExpense = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-
-      dashboardChartInstance = new Chart(canvas, {
+      const paid = db.invoices.filter(i => i.status === 'Lunas').reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const unpaid = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses').reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const exp = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      dashboardChartInstance = new Chart(c, {
         type: 'bar',
-        data: {
-          labels: ['Lunas', 'Piutang', 'Pengeluaran'],
-          datasets: [{
-            label: 'Nominal (Rp)',
-            data: [totalPaid, totalUnpaid, totalExpense],
-            backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
-            borderRadius: 10,
-            maxBarThickness: 48
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { label: (ctx) => formatRp(ctx.raw) } }
-          },
-          scales: {
-            x: { ticks: { color: isDark ? '#cbd5e1' : '#475569', font: { size: 11, weight: '600' } }, grid: { display: false } },
-            y: {
-              beginAtZero: true,
-              ticks: {
-                color: isDark ? '#94a3b8' : '#64748b',
-                font: { size: 10 },
-                callback: (v) => v >= 1000000 ? (v / 1000000) + 'jt' : v >= 1000 ? (v / 1000) + 'rb' : v
-              },
-              grid: { color: isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)' }
-            }
-          }
-        }
+        data: { labels: ['Lunas', 'Piutang', 'Pengeluaran'], datasets: [{ data: [paid, unpaid, exp], backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'], borderRadius: 10 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
     }
 
     function renderInvoicesView() {
       const q = invoiceSearchQuery.trim().toLowerCase();
-      const filtered = db.invoices.filter(inv => {
-        const matchStatus = invoiceFilterStatus === 'all' || inv.status === invoiceFilterStatus;
-        const custName = getCustomerName(inv.customerId).toLowerCase();
-        const matchQ = !q ||
-          (inv.number || '').toLowerCase().includes(q) ||
-          custName.includes(q) ||
-          (inv.unit || '').toLowerCase().includes(q) ||
-          (inv.serialNumber || '').toLowerCase().includes(q) ||
-          (inv.complaint || '').toLowerCase().includes(q);
-        return matchStatus && matchQ;
-      });
-
+      const filtered = db.invoices.filter(inv => (invoiceFilterStatus === 'all' || inv.status === invoiceFilterStatus) && (!q || (inv.number || '').toLowerCase().includes(q) || getCustomerName(inv.customerId).toLowerCase().includes(q) || (inv.unit || '').toLowerCase().includes(q)));
       return `
         <div class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              ${['all', 'Lunas', 'Belum Bayar', 'Proses', 'Batal'].map(st => `
-                <button onclick="invoiceFilterStatus='${st}'; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                  invoiceFilterStatus === st
-                    ? 'bg-navy-900 text-white dark:bg-amberbrand-500 dark:text-slate-950'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }">${st === 'all' ? 'Semua' : st}</button>
-              `).join('')}
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="relative flex-1 sm:w-64">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" value="${escapeHtml(invoiceSearchQuery)}" oninput="invoiceSearchQuery=this.value; renderCurrentView();" placeholder="Cari nota, unit, keluhan..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-amberbrand-500" />
-              </div>
-              <button onclick="openInvoiceModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950 flex items-center gap-1.5">
-                <i class="fa-solid fa-plus"></i> Baru
-              </button>
+            <div class="flex flex-wrap gap-2">${['all', 'Lunas', 'Belum Bayar', 'Proses', 'Batal'].map(st => `<button onclick="invoiceFilterStatus='${st}'; renderCurrentView();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${invoiceFilterStatus === st ? 'bg-navy-900 text-white dark:bg-amberbrand-500 dark:text-slate-950' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">${st === 'all' ? 'Semua' : st}</button>`).join('')}</div>
+            <div class="flex gap-2">
+              <input type="text" value="${escapeHtml(invoiceSearchQuery)}" oninput="invoiceSearchQuery=this.value; renderCurrentView();" placeholder="Cari nota..." class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
+              <button onclick="openInvoiceModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Baru</button>
             </div>
           </div>
-
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div class="overflow-x-auto w-full">
-              <table class="w-full text-sm min-w-[760px]">
-                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
-                  <tr>
-                    <th class="text-left px-4 py-3 font-semibold">No. Nota & Tanggal</th>
-                    <th class="text-left px-4 py-3 font-semibold">Pelanggan</th>
-                    <th class="text-left px-4 py-3 font-semibold">Unit / No. Plat / SN</th>
-                    <th class="text-left px-4 py-3 font-semibold">Status</th>
-                    <th class="text-right px-4 py-3 font-semibold">Total</th>
-                    <th class="text-right px-4 py-3 font-semibold">Aksi</th>
-                  </tr>
-                </thead>
+              <table class="w-full text-sm min-w-[720px]">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] uppercase"><tr><th class="text-left px-4 py-3">No. Nota</th><th class="text-left px-4 py-3">Pelanggan</th><th class="text-left px-4 py-3">Unit</th><th class="text-left px-4 py-3">Status</th><th class="text-right px-4 py-3">Total</th><th class="text-right px-4 py-3">Aksi</th></tr></thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  ${filtered.length === 0 ? `
-                    <tr>
-                      <td colspan="6" class="px-6 py-12 text-center">
-                        <div class="max-w-sm mx-auto space-y-2.5">
-                          <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-receipt"></i></div>
-                          <p class="text-sm font-bold text-slate-900 dark:text-white">${db.invoices.length === 0 ? 'Belum ada faktur / nota' : 'Tidak ada faktur yang sesuai'}</p>
-                          <p class="text-xs text-slate-500 dark:text-slate-400">${db.invoices.length === 0 ? 'Klik tombol di bawah untuk membuat faktur & cetak thermal 80mm pertama.' : 'Coba ubah filter status atau kata kunci pencarian.'}</p>
-                          ${db.invoices.length === 0 ? `<button onclick="openInvoiceModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950"><i class="fa-solid fa-plus"></i> Buat Faktur Pertama</button>` : ''}
-                        </div>
-                      </td>
-                    </tr>
-                  ` : filtered.map(inv => {
-                    const tot = calcDocTotals(inv);
-                    return `
-                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                        <td class="px-4 py-3.5 whitespace-nowrap">
-                          <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(inv.number)}</div>
-                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${formatDateID(inv.date)}</div>
-                        </td>
-                        <td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 font-medium">${escapeHtml(getCustomerName(inv.customerId))}</td>
-                        <td class="px-4 py-3.5">
-                          <div class="text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(inv.unit || '-')}</div>
-                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(inv.serialNumber || '-')}${inv.complaint ? ` • ${escapeHtml(inv.complaint)}` : ''}</div>
-                        </td>
-                        <td class="px-4 py-3.5 whitespace-nowrap">${statusBadge(inv.status)}</td>
-                        <td class="px-4 py-3.5 text-right whitespace-nowrap">
-                          <div class="font-bold text-slate-900 dark:text-white">${formatRp(tot.total)}</div>
-                          <div class="text-[10px] text-slate-500">${tot.taxEnabled ? `Termasuk PPN ${tot.taxRate}%` : 'Non-PPN'}</div>
-                        </td>
-                        <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-1">
-                          <button onclick="previewThermal('${inv.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 dark:bg-slate-700 text-white hover:opacity-90" title="Cetak / PDF"><i class="fa-solid fa-print mr-1"></i>PDF/80mm</button>
-                          <button onclick="openInvoiceModal('${inv.id}')" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700" title="Edit"><i class="fa-solid fa-pen"></i></button>
-                          <button onclick="deleteInvoice('${inv.id}')" class="p-1.5 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                      </tr>
-                    `;
-                  }).join('')}
+                  ${filtered.length === 0 ? `<tr><td colspan="6" class="px-6 py-12 text-center text-xs text-slate-500">Belum ada faktur.</td></tr>` : filtered.map(inv => `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-4 py-3.5 font-bold">${escapeHtml(inv.number)}<div class="text-[11px] text-slate-500 font-normal">${formatDateID(inv.date)}</div></td><td class="px-4 py-3.5">${escapeHtml(getCustomerName(inv.customerId))}</td><td class="px-4 py-3.5">${escapeHtml(inv.unit || '-')}</td><td class="px-4 py-3.5">${statusBadge(inv.status)}</td><td class="px-4 py-3.5 text-right font-bold">${formatRp(calcDocTotals(inv).total)}</td><td class="px-4 py-3.5 text-right space-x-1"><button onclick="previewThermal('${inv.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900 text-white"><i class="fa-solid fa-print mr-1"></i>PDF/80mm</button><button onclick="openInvoiceModal('${inv.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"><i class="fa-solid fa-pen"></i></button><button onclick="deleteInvoice('${inv.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
@@ -851,210 +449,25 @@
     }
 
     function renderQuotesView() {
-      return `
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Buat estimasi biaya service & konversi menjadi Faktur dengan satu klik.</p>
-            <button onclick="openQuoteModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950 flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> Penawaran Baru</button>
-          </div>
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div class="overflow-x-auto w-full">
-              <table class="w-full text-sm min-w-[720px]">
-                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
-                  <tr>
-                    <th class="text-left px-4 py-3 font-semibold">No. Penawaran</th>
-                    <th class="text-left px-4 py-3 font-semibold">Pelanggan</th>
-                    <th class="text-left px-4 py-3 font-semibold">Unit / Perangkat</th>
-                    <th class="text-left px-4 py-3 font-semibold">Status</th>
-                    <th class="text-right px-4 py-3 font-semibold">Estimasi Total</th>
-                    <th class="text-right px-4 py-3 font-semibold">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  ${db.quotes.length === 0 ? `
-                    <tr><td colspan="6" class="px-6 py-12 text-center text-xs text-slate-500">Belum ada penawaran.</td></tr>
-                  ` : db.quotes.map(qt => `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td class="px-4 py-3.5 whitespace-nowrap"><div class="font-bold">${escapeHtml(qt.number)}</div><div class="text-[11px] text-slate-500">${formatDateID(qt.date)}</div></td>
-                      <td class="px-4 py-3.5">${escapeHtml(getCustomerName(qt.customerId))}</td>
-                      <td class="px-4 py-3.5">${escapeHtml(qt.unit || '-')}</td>
-                      <td class="px-4 py-3.5">${statusBadge(qt.status)}</td>
-                      <td class="px-4 py-3.5 text-right font-bold">${formatRp(calcDocTotals(qt).total)}</td>
-                      <td class="px-4 py-3.5 text-right space-x-1">
-                        ${qt.status !== 'Terkonversi' ? `<button onclick="convertQuoteToInvoice('${qt.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white"><i class="fa-solid fa-arrow-right-arrow-left mr-1"></i>Jadi Faktur</button>` : ''}
-                        <button onclick="openQuoteModal('${qt.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteQuote('${qt.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button>
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `;
+      return `<div class="space-y-4"><div class="flex justify-between"><p class="text-xs text-slate-500">Estimasi & konversi ke faktur.</p><button onclick="openQuoteModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Penawaran</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">${db.quotes.length === 0 ? '<p class="text-center text-xs text-slate-500 py-6">Belum ada penawaran.</p>' : db.quotes.map(qt => `<div class="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800"><div><strong>${escapeHtml(qt.number)}</strong> • ${escapeHtml(getCustomerName(qt.customerId))}</div><div class="space-x-2"><span class="font-bold">${formatRp(calcDocTotals(qt).total)}</span>${qt.status !== 'Terkonversi' ? `<button onclick="convertQuoteToInvoice('${qt.id}')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">Jadi Faktur</button>` : ''}<button onclick="deleteQuote('${qt.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')}</div></div>`;
     }
 
     function renderCustomersView() {
-      return `
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Kelola database pelanggan bengkel & service elektronik Anda.</p>
-            <button onclick="openCustomerModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950 flex items-center gap-1.5"><i class="fa-solid fa-user-plus"></i> Tambah Pelanggan</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            ${db.customers.length === 0 ? `
-              <div class="md:col-span-2 xl:col-span-3 bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
-                <p class="text-sm font-bold">Belum ada data pelanggan</p>
-                <button onclick="openCustomerModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950"><i class="fa-solid fa-user-plus mr-1"></i> Tambah Pelanggan Pertama</button>
-              </div>
-            ` : db.customers.map(c => {
-              const custInvs = db.invoices.filter(i => i.customerId === c.id);
-              const totalTx = custInvs.reduce((s, i) => s + calcDocTotals(i).total, 0);
-              return `
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
-                  <div class="space-y-2">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <h4 class="font-bold text-slate-900 dark:text-white">${escapeHtml(c.name)}</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(c.phone || 'Tanpa nomor WA')}</p>
-                      </div>
-                      <div class="flex gap-1">
-                        <button onclick="openCustomerModal('${c.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-pen text-xs"></i></button>
-                        <button onclick="deleteCustomer('${c.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"><i class="fa-solid fa-trash text-xs"></i></button>
-                      </div>
-                    </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(c.address || 'Alamat belum diisi')}</p>
-                  </div>
-                  <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                    <span class="text-slate-500">${custInvs.length} transaksi</span>
-                    <span class="font-bold">${formatRp(totalTx)}</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
+      return `<div class="space-y-4"><div class="flex justify-between"><p class="text-xs text-slate-500">Database pelanggan.</p><button onclick="openCustomerModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Pelanggan</button></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4">${db.customers.length === 0 ? '<div class="col-span-3 text-center text-xs text-slate-500 py-10">Belum ada pelanggan.</div>' : db.customers.map(c => `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex justify-between items-start"><div><div class="font-bold">${escapeHtml(c.name)}</div><div class="text-xs text-slate-500">${escapeHtml(c.phone || '-')}</div></div><button onclick="deleteCustomer('${c.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div>`).join('')}</div></div>`;
     }
 
     function renderItemsView() {
-      return `
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Daftar jasa bengkel, service elektronik ringan, dan sparepart.</p>
-            <button onclick="openItemModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950 flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> Tambah Item</button>
-          </div>
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div class="overflow-x-auto w-full">
-              <table class="w-full text-sm min-w-[600px]">
-                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] uppercase">
-                  <tr><th class="text-left px-5 py-3">Nama Jasa / Sparepart</th><th class="text-left px-5 py-3">Kategori</th><th class="text-left px-5 py-3">Satuan</th><th class="text-right px-5 py-3">Harga</th><th class="text-right px-5 py-3">Aksi</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  ${db.items.length === 0 ? `<tr><td colspan="5" class="px-6 py-12 text-center text-xs text-slate-500">Katalog jasa & sparepart masih kosong.</td></tr>` : db.items.map(it => `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td class="px-5 py-3.5 font-semibold">${escapeHtml(it.name)}</td>
-                      <td class="px-5 py-3.5">${escapeHtml(it.category || 'Umum')}</td>
-                      <td class="px-5 py-3.5 text-slate-500">${escapeHtml(it.unit || 'pcs')}</td>
-                      <td class="px-5 py-3.5 text-right font-bold">${formatRp(it.price)}</td>
-                      <td class="px-5 py-3.5 text-right space-x-1">
-                        <button onclick="openItemModal('${it.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteItem('${it.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button>
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `;
+      return `<div class="space-y-4"><div class="flex justify-between"><p class="text-xs text-slate-500">Katalog jasa & part.</p><button onclick="openItemModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Item</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">${db.items.length === 0 ? '<p class="text-center text-xs text-slate-500 py-6">Katalog kosong.</p>' : db.items.map(it => `<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800"><span>${escapeHtml(it.name)}</span><div class="space-x-3"><span class="font-bold">${formatRp(it.price)}</span><button onclick="deleteItem('${it.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')}</div></div>`;
     }
 
     function renderExpensesView() {
-      const total = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      return `
-        <div class="space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div><p class="text-xs text-slate-500">Total Pengeluaran Tercatat</p><p class="text-xl font-extrabold text-rose-600">${formatRp(total)}</p></div>
-            <button onclick="openExpenseModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950 flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> Catat Pengeluaran</button>
-          </div>
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div class="overflow-x-auto w-full">
-              <table class="w-full text-sm min-w-[600px]">
-                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] uppercase">
-                  <tr><th class="text-left px-5 py-3">Tanggal</th><th class="text-left px-5 py-3">Keterangan</th><th class="text-left px-5 py-3">Kategori</th><th class="text-right px-5 py-3">Nominal</th><th class="text-right px-5 py-3">Aksi</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                  ${db.expenses.length === 0 ? `<tr><td colspan="5" class="px-6 py-12 text-center text-xs text-slate-500">Belum ada catatan pengeluaran.</td></tr>` : db.expenses.map(ex => `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td class="px-5 py-3.5 text-slate-500 whitespace-nowrap">${formatDateID(ex.date)}</td>
-                      <td class="px-5 py-3.5 font-semibold">${escapeHtml(ex.title)}</td>
-                      <td class="px-5 py-3.5">${escapeHtml(ex.category || 'Operasional')}</td>
-                      <td class="px-5 py-3.5 text-right font-bold text-rose-600 whitespace-nowrap">${formatRp(ex.amount)}</td>
-                      <td class="px-5 py-3.5 text-right space-x-1">
-                        <button onclick="openExpenseModal('${ex.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteExpense('${ex.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button>
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `;
+      return `<div class="space-y-4"><div class="flex justify-between"><p class="text-xs text-slate-500">Catatan pengeluaran.</p><button onclick="openExpenseModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Pengeluaran</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">${db.expenses.length === 0 ? '<p class="text-center text-xs text-slate-500 py-6">Belum ada pengeluaran.</p>' : db.expenses.map(ex => `<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800"><span>${escapeHtml(ex.title)}</span><div class="space-x-3"><span class="font-bold text-rose-600">${formatRp(ex.amount)}</span><button onclick="deleteExpense('${ex.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')}</div></div>`;
     }
 
     function renderReportsView() {
-      const paidInvoices = db.invoices.filter(i => i.status === 'Lunas');
-      const unpaidInvoices = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses');
-      const totalIncome = paidInvoices.reduce((s, i) => s + calcDocTotals(i).total, 0);
-      const totalReceivable = unpaidInvoices.reduce((s, i) => s + calcDocTotals(i).total, 0);
-      const totalExpense = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      const netProfit = totalIncome - totalExpense;
-
-      const expByCat = {};
-      db.expenses.forEach(ex => { const cat = ex.category || 'Lainnya'; expByCat[cat] = (expByCat[cat] || 0) + (Number(ex.amount) || 0); });
-      const expCatRows = Object.entries(expByCat).sort((a, b) => b[1] - a[1]);
-
-      const salesByCust = {};
-      paidInvoices.forEach(inv => {
-        const name = getCustomerName(inv.customerId);
-        if (!salesByCust[name]) salesByCust[name] = { count: 0, total: 0 };
-        salesByCust[name].count += 1;
-        salesByCust[name].total += calcDocTotals(inv).total;
-      });
-      const salesCustRows = Object.entries(salesByCust).sort((a, b) => b[1].total - a[1].total);
-
-      return `
-        <div class="space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div><h3 class="text-base font-bold">Ringkasan Laba / Rugi & Rekap Transaksi</h3><p class="text-xs text-slate-500">Dihitung otomatis dari Faktur Lunas dan Pengeluaran.</p></div>
-            <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950"><i class="fa-solid fa-download mr-1"></i> Export Backup</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500">Pendapatan (Lunas)</p><p class="text-xl font-extrabold text-emerald-600 mt-1">${formatRp(totalIncome)}</p></div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500">Total Pengeluaran</p><p class="text-xl font-extrabold text-rose-600 mt-1">${formatRp(totalExpense)}</p></div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500">Laba / Rugi Bersih</p><p class="text-xl font-extrabold ${netProfit < 0 ? 'text-rose-600' : 'text-indigo-600'} mt-1">${formatRp(netProfit)}</p></div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><p class="text-xs text-slate-500">Piutang Berjalan</p><p class="text-xl font-extrabold text-amber-600 mt-1">${formatRp(totalReceivable)}</p></div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
-              <h4 class="text-sm font-bold">Pengeluaran per Kategori</h4>
-              ${expCatRows.length === 0 ? `<p class="text-xs text-slate-500 py-6 text-center">Belum ada data pengeluaran.</p>` : expCatRows.map(([cat, amt]) => {
-                const pct = totalExpense > 0 ? Math.round((amt / totalExpense) * 100) : 0;
-                return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold">${escapeHtml(cat)}</span><span class="font-bold">${formatRp(amt)} (${pct}%)</span></div><div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:${pct}%"></div></div></div>`;
-              }).join('')}
-            </div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
-              <h4 class="text-sm font-bold">Penjualan per Pelanggan (Lunas)</h4>
-              ${salesCustRows.length === 0 ? `<p class="text-xs text-slate-500 py-6 text-center">Belum ada faktur berstatus Lunas.</p>` : salesCustRows.map(([name, info]) => `<div class="py-2 border-b border-slate-100 dark:border-slate-800 flex justify-between text-xs"><div><p class="font-semibold">${escapeHtml(name)}</p><p class="text-[11px] text-slate-500">${info.count} nota lunas</p></div><span class="font-bold text-emerald-600">${formatRp(info.total)}</span></div>`).join('')}
-            </div>
-          </div>
-        </div>
-      `;
+      const paid = db.invoices.filter(i => i.status === 'Lunas').reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const exp = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4"><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Pendapatan Lunas</div><div class="text-xl font-extrabold text-emerald-600 mt-1">${formatRp(paid)}</div></div><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Pengeluaran</div><div class="text-xl font-extrabold text-rose-600 mt-1">${formatRp(exp)}</div></div><div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Laba/Rugi Bersih</div><div class="text-xl font-extrabold mt-1">${formatRp(paid - exp)}</div></div></div>`;
     }
 
     function renderSettingsView() {
@@ -1081,31 +494,21 @@
               <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">Catatan Garansi Default</label><input id="setBizWarranty" type="text" value="${escapeHtml(db.settings.defaultWarrantyNote)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
               <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">Footer Struk Thermal 80mm</label><input id="setBizFooter" type="text" value="${escapeHtml(db.settings.footerNote)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
             </div>
-            <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950"><i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Pengaturan</button>
+            <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amberbrand-500 text-slate-950"><i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Pengaturan</button>
           </div>
-
           <div class="space-y-5">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
-              <h3 class="text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-image text-amberbrand-500"></i> Logo Workshop & Nota 80mm</h3>
-              <div class="flex items-center gap-4">
-                <div class="w-20 h-20 rounded-xl bg-black border border-slate-700 overflow-hidden shrink-0 flex items-center justify-center"><img src="${getActiveLogoSrc()}" alt="Preview Logo" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" /></div>
-                <p class="text-[11px] text-slate-500">Pada nota cetak thermal otomatis diubah hitam-putih kontras tinggi.</p>
-              </div>
-              <div class="flex flex-col gap-2">
-                <label class="cursor-pointer w-full text-center px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white"><i class="fa-solid fa-upload mr-1.5"></i> Upload Logo PNG/JPG<input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(event)" class="hidden" /></label>
-                <button onclick="forceRefreshLogoCache()" class="w-full px-4 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"><i class="fa-solid fa-arrows-rotate mr-1.5"></i> Paksa Muat Ulang Logo (Clear Cache)</button>
-                <button onclick="resetDefaultLogo()" class="w-full px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700"><i class="fa-solid fa-rotate-left mr-1.5"></i> Reset ke Logo Asli</button>
-              </div>
-            </div>
-
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
-              <h3 class="text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-database text-amberbrand-500"></i> Backup & Reset Data</h3>
-              <button onclick="exportDataJSON()" class="w-full px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white"><i class="fa-solid fa-file-export mr-1.5"></i> Export Backup JSON</button>
-              <label class="cursor-pointer block w-full text-center px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800"><i class="fa-solid fa-file-import mr-1.5"></i> Import Backup JSON<input type="file" accept=".json,application/json" onchange="importDataJSON(event)" class="hidden" /></label>
-              <button onclick="openPwaGuideModal()" class="w-full px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white"><i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Panduan Install Android & PC</button>
-              <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
-                <button onclick="resetAllData()" class="w-full px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200"><i class="fa-solid fa-trash-can mr-1.5"></i> Kosongkan / Reset Data</button>
+              <h3 class="text-sm font-bold">Logo Workshop</h3>
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-xl bg-black border border-slate-700 overflow-hidden flex items-center justify-center"><img src="${getActiveLogoSrc()}" alt="Logo" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" /></div>
+                <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white">Upload Logo<input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(event)" class="hidden" /></label>
               </div>
+              <button onclick="resetDefaultLogo()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700">Reset ke Logo Asli</button>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-2">
+              <button onclick="exportDataJSON()" class="w-full px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white">Export Backup JSON</button>
+              <label class="cursor-pointer block w-full text-center px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Import Backup JSON<input type="file" accept=".json,application/json" onchange="importDataJSON(event)" class="hidden" /></label>
+              <button onclick="resetAllData()" class="w-full px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Kosongkan / Reset Data</button>
             </div>
           </div>
         </div>
@@ -1120,209 +523,122 @@
       db.settings.address = document.getElementById('setBizAddress').value.trim();
       db.settings.defaultWarrantyNote = document.getElementById('setBizWarranty').value.trim();
       db.settings.footerNote = document.getElementById('setBizFooter').value.trim();
-      saveData();
-      showToast('Pengaturan workshop berhasil disimpan.');
+      saveData(); showToast('Pengaturan disimpan.');
     }
 
     function handleLogoUpload(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        db.settings.logoDataUrl = e.target.result;
-        db.settings.logoVersion = (Number(db.settings.logoVersion) || 1) + 1;
-        thermalBwLogoCache = '';
-        thermalBwLogoKey = '';
-        saveData();
-        updateManifestIcon();
-        renderCurrentView();
-        showToast('Logo berhasil diperbarui.');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function forceRefreshLogoCache() {
-      db.settings.logoVersion = Date.now();
-      thermalBwLogoCache = '';
-      thermalBwLogoKey = '';
-      if ('caches' in window) {
-        try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch (e) {}
-      }
-      saveData();
-      updateManifestIcon();
-      renderCurrentView();
-      showToast('Cache logo dibersihkan & dimuat ulang.');
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (e) => { db.settings.logoDataUrl = e.target.result; db.settings.logoVersion = Date.now(); thermalBwLogoCache = ''; saveData(); updateManifestIcon(); renderCurrentView(); showToast('Logo diperbarui.'); };
+      r.readAsDataURL(f);
     }
 
     function resetDefaultLogo() {
-      db.settings.logoDataUrl = '';
-      db.settings.logoVersion = Date.now();
-      thermalBwLogoCache = '';
-      thermalBwLogoKey = '';
-      saveData();
-      updateManifestIcon();
-      renderCurrentView();
-      showToast('Logo dikembalikan ke logo asli.');
+      db.settings.logoDataUrl = ''; db.settings.logoVersion = Date.now(); thermalBwLogoCache = '';
+      saveData(); updateManifestIcon(); renderCurrentView(); showToast('Logo dikembalikan.');
     }
 
     function exportDataJSON() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup-nwproject-workshop-${todayISO()}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('File backup JSON berhasil diunduh.');
+      triggerBlobDownload(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }), `backup-nwproject-workshop-${todayISO()}.json`);
     }
 
     function importDataJSON(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (e) => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          db = {
-            settings: { ...defaultData.settings, ...(parsed.settings || {}) },
-            customers: Array.isArray(parsed.customers) ? parsed.customers : [],
-            items: Array.isArray(parsed.items) ? parsed.items : [],
-            invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
-            quotes: Array.isArray(parsed.quotes) ? parsed.quotes : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
-          };
-          saveData(); updateManifestIcon(); renderCurrentView();
-          showToast('Backup JSON berhasil dipulihkan.');
-        } catch (err) { showToast('Format file JSON tidak valid.', 'error'); }
+          const p = JSON.parse(e.target.result);
+          db = { ...defaultData, ...p, settings: { ...defaultData.settings, ...(p.settings || {}) } };
+          saveData(); renderCurrentView(); showToast('Backup dipulihkan.');
+        } catch (err) { showToast('JSON tidak valid.', 'error'); }
       };
-      reader.readAsText(file);
+      r.readAsText(f);
     }
 
     function resetAllData() {
-      confirmAction('Kosongkan seluruh faktur, penawaran, pelanggan, katalog, dan pengeluaran ke kondisi awal 100% kosong?', () => {
-        const currentLogo = db.settings.logoDataUrl;
-        db = cloneObj(defaultData);
-        db.settings.logoDataUrl = currentLogo;
-        saveData(); renderCurrentView();
-        showToast('Seluruh data berhasil dikosongkan ke kondisi awal.');
-      }, 'Ya, Kosongkan');
+      confirmAction('Kosongkan seluruh data?', () => {
+        const logo = db.settings.logoDataUrl;
+        db = cloneObj(defaultData); db.settings.logoDataUrl = logo;
+        saveData(); renderCurrentView(); showToast('Data dikosongkan.');
+      });
     }
 
-    // =========================================================
-    // FORM MODAL: FAKTUR & PENAWARAN (+ DARI KATALOG + EDIT/HAPUS)
-    // =========================================================
     let draftDocItems = [];
     function openInvoiceModal(id = null) { openDocModal('invoice', id); }
     function openQuoteModal(id = null) { openDocModal('quote', id); }
-
     function applyComplaintPreset(val) {
       const input = document.getElementById('docComplaint');
       if (!input || !val) return;
       if (val === '__custom__') { input.value = ''; input.focus(); return; }
-      const parts = input.value.trim() ? input.value.split(',').map(s => s.trim()).filter(Boolean) : [];
-      if (!parts.includes(val)) input.value = parts.length ? `${parts.join(', ')}, ${val}` : val;
+      input.value = input.value.trim() ? `${input.value.trim()}, ${val}` : val;
     }
 
     function openDocModal(type, id = null) {
       const list = type === 'quote' ? db.quotes : db.invoices;
       const existing = id ? list.find(x => x.id === id) : null;
-      const doc = existing ? cloneObj(existing) : {
-        id: '', number: generateDocNumber(type), date: todayISO(), customerId: '',
-        status: type === 'quote' ? 'Draf' : 'Belum Bayar', unit: '', serialNumber: '',
-        complaint: '', warranty: '', discount: 0, taxEnabled: false, taxRate: 11, notes: '',
-        items: [{ name: '', qty: 1, price: 0 }]
-      };
-      draftDocItems = Array.isArray(doc.items) && doc.items.length ? doc.items : [{ name: '', qty: 1, price: 0 }];
+      const doc = existing ? cloneObj(existing) : { id: '', number: generateDocNumber(type), date: todayISO(), customerId: '', status: type === 'quote' ? 'Draf' : 'Belum Bayar', unit: '', serialNumber: '', complaint: '', warranty: '', discount: 0, taxEnabled: false, taxRate: 11, notes: '', items: [{ name: '', qty: 1, price: 0 }] };
+      draftDocItems = doc.items.length ? doc.items : [{ name: '', qty: 1, price: 0 }];
       const statuses = type === 'quote' ? ['Draf', 'Disetujui', 'Terkonversi'] : ['Belum Bayar', 'Proses', 'Lunas', 'Batal'];
-
       openModal(`
-        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
-          <h3 class="text-base font-bold">${existing ? 'Edit' : 'Buat'} ${type === 'quote' ? 'Penawaran' : 'Faktur / Nota'}</h3>
-          <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
-        </div>
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between"><h3 class="text-base font-bold">${existing ? 'Edit' : 'Buat'} ${type === 'quote' ? 'Penawaran' : 'Faktur'}</h3><button onclick="closeModal()" class="p-2 text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
         <div class="p-5 overflow-y-auto space-y-4 flex-1">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div><label class="block text-xs font-semibold mb-1">No. Dokumen</label><input id="docNumber" type="text" value="${escapeHtml(doc.number)}" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold" /></div>
-            <div><label class="block text-xs font-semibold mb-1">Tanggal</label><input id="docDate" type="date" value="${escapeHtml(doc.date)}" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-            <div><label class="block text-xs font-semibold mb-1">Status</label><select id="docStatus" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${statuses.map(s => `<option value="${s}" ${doc.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            <div><label class="block text-xs font-semibold mb-1">No. Dokumen</label><input id="docNumber" type="text" value="${escapeHtml(doc.number)}" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border font-bold" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Tanggal</label><input id="docDate" type="date" value="${escapeHtml(doc.date)}" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Status</label><select id="docStatus" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border">${statuses.map(s => `<option value="${s}" ${doc.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold mb-1">Pelanggan</label><select id="docCustomer" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="">Umum / Walk-in</option>${db.customers.map(c => `<option value="${c.id}" ${doc.customerId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</select></div>
-            <div><label class="block text-xs font-semibold mb-1">Garansi</label><input id="docWarranty" type="text" value="${escapeHtml(doc.warranty || '')}" placeholder="Contoh: 14 Hari / 1 Bulan" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Pelanggan</label><select id="docCustomer" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border"><option value="">Umum / Walk-in</option>${db.customers.map(c => `<option value="${c.id}" ${doc.customerId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</select></div>
+            <div><label class="block text-xs font-semibold mb-1">Garansi</label><input id="docWarranty" type="text" value="${escapeHtml(doc.warranty || '')}" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border" /></div>
           </div>
-          <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-slate-800/70 border border-amber-200/70 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-[11px] font-bold mb-1">Jenis Unit / Perangkat</label><input id="docUnit" type="text" value="${escapeHtml(doc.unit || '')}" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
-            <div><label class="block text-[11px] font-bold mb-1">No. Plat / Serial Number</label><input id="docSerial" type="text" value="${escapeHtml(doc.serialNumber || '')}" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
-            <div class="sm:col-span-2 space-y-1.5">
-              <label class="block text-[11px] font-bold">Keluhan / Kerusakan</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select onchange="applyComplaintPreset(this.value); this.value='';" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                  <option value="">-- Pilih Preset --</option>
-                  ${COMPLAINT_PRESETS.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')}
-                  <option value="__custom__">Lainnya (Ketik manual)</option>
-                </select>
-                <input id="docComplaint" type="text" value="${escapeHtml(doc.complaint || '')}" class="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
-              </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-amber-50/70 dark:bg-slate-800/70 border">
+            <div><label class="block text-[11px] font-bold mb-1">Unit / Perangkat</label><input id="docUnit" type="text" value="${escapeHtml(doc.unit || '')}" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border" /></div>
+            <div><label class="block text-[11px] font-bold mb-1">No. Plat / SN</label><input id="docSerial" type="text" value="${escapeHtml(doc.serialNumber || '')}" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border" /></div>
+            <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select onchange="applyComplaintPreset(this.value); this.value='';" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border"><option value="">-- Preset Keluhan --</option>${COMPLAINT_PRESETS.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')}</select>
+              <input id="docComplaint" type="text" value="${escapeHtml(doc.complaint || '')}" placeholder="Keluhan" class="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border" />
             </div>
           </div>
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold">Rincian Jasa / Sparepart</label>
-              <div class="flex items-center gap-2">
-                ${db.items.length > 0 ? `<select onchange="addItemFromCatalog(this.value); this.value='';" class="px-2 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><option value="">+ Dari Katalog</option>${db.items.map(it => `<option value="${it.id}">${escapeHtml(it.name)} (${formatRp(it.price)})</option>`).join('')}</select>` : ''}
-                <button type="button" onclick="addDraftItemRow()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950">+ Baris</button>
-              </div>
-            </div>
+            <div class="flex justify-between items-center"><label class="text-xs font-bold">Rincian Jasa / Part</label><button type="button" onclick="addDraftItemRow()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navy-900 text-white">+ Baris</button></div>
             <div id="draftItemsContainer" class="space-y-2"></div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <div class="space-y-3">
-              <div><label class="block text-xs font-semibold mb-1">Diskon (Rp)</label><input id="docDiscount" type="number" min="0" value="${Number(doc.discount) || 0}" oninput="recalcDocModalTotals()" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold"><input id="docTaxEnabled" type="checkbox" ${doc.taxEnabled ? 'checked' : ''} onchange="toggleTaxInput()" class="w-4 h-4 rounded accent-amberbrand-500" /><span>Aktifkan PPN (Manual)</span></label>
-                <div id="taxRateWrapper" class="${doc.taxEnabled ? '' : 'hidden'} flex items-center gap-2"><span class="text-xs text-slate-500">Tarif PPN:</span><input id="docTaxRate" type="number" min="0" max="100" step="0.5" value="${doc.taxEnabled ? (Number(doc.taxRate) || 11) : 11}" oninput="recalcDocModalTotals()" class="w-20 px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold" /><span class="text-xs font-bold">%</span></div>
-              </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t">
+            <div class="space-y-2">
+              <div><label class="block text-xs font-semibold mb-1">Diskon (Rp)</label><input id="docDiscount" type="number" min="0" value="${Number(doc.discount) || 0}" oninput="recalcDocModalTotals()" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border" /></div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold"><input id="docTaxEnabled" type="checkbox" ${doc.taxEnabled ? 'checked' : ''} onchange="toggleTaxInput()" /> Aktifkan PPN</label>
+              <div id="taxRateWrapper" class="${doc.taxEnabled ? '' : 'hidden'} flex items-center gap-2"><input id="docTaxRate" type="number" min="0" max="100" value="${doc.taxRate || 11}" oninput="recalcDocModalTotals()" class="w-20 px-2 py-1 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border" /><span>%</span></div>
             </div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs">
-              <div class="flex justify-between"><span>Subtotal</span><span id="sumSubtotal" class="font-semibold">Rp 0</span></div>
-              <div class="flex justify-between"><span>Diskon</span><span id="sumDiscount" class="font-semibold text-rose-500">Rp 0</span></div>
-              <div class="flex justify-between"><span>PPN</span><span id="sumTax" class="font-semibold">Rp 0</span></div>
-              <div class="flex justify-between pt-2 border-t text-sm font-extrabold"><span>Total</span><span id="sumTotal">Rp 0</span></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs space-y-1">
+              <div class="flex justify-between"><span>Subtotal</span><span id="sumSubtotal">Rp 0</span></div>
+              <div class="flex justify-between"><span>Diskon</span><span id="sumDiscount">Rp 0</span></div>
+              <div class="flex justify-between"><span>PPN</span><span id="sumTax">Rp 0</span></div>
+              <div class="flex justify-between pt-2 border-t font-extrabold text-sm"><span>Total</span><span id="sumTotal">Rp 0</span></div>
             </div>
           </div>
-          <div><label class="block text-xs font-semibold mb-1">Catatan Tambahan</label><textarea id="docNotes" rows="2" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${escapeHtml(doc.notes || '')}</textarea></div>
+          <div><label class="block text-xs font-semibold mb-1">Catatan</label><textarea id="docNotes" rows="2" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border">${escapeHtml(doc.notes || '')}</textarea></div>
         </div>
-        <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2 shrink-0">
-          <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Batal</button>
-          <button onclick="saveDoc('${type}', '${existing ? existing.id : ''}')" class="px-5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950"><i class="fa-solid fa-floppy-disk mr-1"></i> Simpan</button>
-        </div>
+        <div class="px-5 py-3.5 border-t flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Batal</button><button onclick="saveDoc('${type}', '${existing ? existing.id : ''}')" class="px-5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div>
       `, 'max-w-3xl');
-      renderDraftItems();
-      recalcDocModalTotals();
+      renderDraftItems(); recalcDocModalTotals();
     }
 
     function renderDraftItems() {
       const box = document.getElementById('draftItemsContainer');
       if (!box) return;
       box.innerHTML = draftDocItems.map((it, idx) => `
-        <div class="grid grid-cols-12 gap-2 items-center">
-          <input type="text" placeholder="Nama jasa / sparepart" value="${escapeHtml(it.name)}" oninput="draftDocItems[${idx}].name=this.value" class="col-span-6 px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-          <input type="number" min="1" value="${Number(it.qty) || 1}" oninput="draftDocItems[${idx}].qty=Number(this.value)||0; recalcDocModalTotals();" class="col-span-2 px-2 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center" />
-          <input type="number" min="0" value="${Number(it.price) || 0}" oninput="draftDocItems[${idx}].price=Number(this.value)||0; recalcDocModalTotals();" class="col-span-3 px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right" />
-          <button type="button" onclick="removeDraftItemRow(${idx})" class="col-span-1 py-2 text-rose-500 hover:bg-rose-50 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+        <div class="grid grid-cols-12 gap-2">
+          <input type="text" placeholder="Nama jasa / part" value="${escapeHtml(it.name)}" oninput="draftDocItems[${idx}].name=this.value" class="col-span-6 px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border" />
+          <input type="number" min="1" value="${Number(it.qty) || 1}" oninput="draftDocItems[${idx}].qty=Number(this.value)||0; recalcDocModalTotals();" class="col-span-2 px-2 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border text-center" />
+          <input type="number" min="0" value="${Number(it.price) || 0}" oninput="draftDocItems[${idx}].price=Number(this.value)||0; recalcDocModalTotals();" class="col-span-3 px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border text-right" />
+          <button type="button" onclick="removeDraftItemRow(${idx})" class="col-span-1 text-rose-500"><i class="fa-solid fa-trash"></i></button>
         </div>
       `).join('');
     }
 
     function addDraftItemRow() { draftDocItems.push({ name: '', qty: 1, price: 0 }); renderDraftItems(); recalcDocModalTotals(); }
-    function addItemFromCatalog(itemId) {
-      if (!itemId) return;
-      const found = db.items.find(x => x.id === itemId);
-      if (!found) return;
-      if (draftDocItems.length === 1 && !draftDocItems[0].name && Number(draftDocItems[0].price) === 0) draftDocItems = [{ name: found.name, qty: 1, price: Number(found.price) || 0 }];
-      else draftDocItems.push({ name: found.name, qty: 1, price: Number(found.price) || 0 });
-      renderDraftItems(); recalcDocModalTotals();
-    }
     function removeDraftItemRow(idx) { draftDocItems = draftDocItems.length <= 1 ? [{ name: '', qty: 1, price: 0 }] : draftDocItems.filter((_, i) => i !== idx); renderDraftItems(); recalcDocModalTotals(); }
     function toggleTaxInput() { document.getElementById('taxRateWrapper')?.classList.toggle('hidden', !document.getElementById('docTaxEnabled')?.checked); recalcDocModalTotals(); }
 
@@ -1332,15 +648,13 @@
       const taxRate = taxEnabled ? (Number(document.getElementById('docTaxRate')?.value) || 0) : 0;
       const tot = calcDocTotals({ items: draftDocItems, discount, taxEnabled, taxRate });
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      set('sumSubtotal', formatRp(tot.subtotal));
-      set('sumDiscount', formatRp(tot.discount));
-      set('sumTax', tot.taxEnabled ? `${formatRp(tot.taxAmount)} (${tot.taxRate}%)` : 'Nonaktif (Rp 0)');
-      set('sumTotal', formatRp(tot.total));
+      set('sumSubtotal', formatRp(tot.subtotal)); set('sumDiscount', formatRp(tot.discount));
+      set('sumTax', tot.taxEnabled ? `${formatRp(tot.taxAmount)} (${tot.taxRate}%)` : 'Nonaktif'); set('sumTotal', formatRp(tot.total));
     }
 
     function saveDoc(type, existingId) {
       const cleanItems = draftDocItems.filter(it => (it.name || '').trim() !== '' || (Number(it.price) || 0) > 0);
-      if (!cleanItems.length) return showToast('Isi minimal satu rincian jasa atau sparepart.', 'error');
+      if (!cleanItems.length) return showToast('Isi minimal satu item.', 'error');
       const taxEnabled = Boolean(document.getElementById('docTaxEnabled')?.checked);
       const payload = {
         id: existingId || genId(type === 'quote' ? 'qt' : 'inv'),
@@ -1353,114 +667,41 @@
         serialNumber: document.getElementById('docSerial').value.trim(),
         complaint: document.getElementById('docComplaint').value.trim(),
         discount: Math.max(0, Number(document.getElementById('docDiscount').value) || 0),
-        taxEnabled,
-        taxRate: taxEnabled ? (Number(document.getElementById('docTaxRate').value) || 11) : 0,
-        notes: document.getElementById('docNotes').value.trim(),
-        items: cleanItems
+        taxEnabled, taxRate: taxEnabled ? (Number(document.getElementById('docTaxRate').value) || 11) : 0,
+        notes: document.getElementById('docNotes').value.trim(), items: cleanItems
       };
       const target = type === 'quote' ? db.quotes : db.invoices;
       const idx = target.findIndex(x => x.id === existingId);
       if (idx >= 0) target[idx] = payload; else target.unshift(payload);
-      saveData(); closeModal(); renderCurrentView(); showToast(`${type === 'quote' ? 'Penawaran' : 'Faktur'} berhasil disimpan.`);
+      saveData(); closeModal(); renderCurrentView(); showToast('Tersimpan.');
     }
 
-    function deleteInvoice(id) { confirmAction('Hapus faktur ini secara permanen?', () => { db.invoices = db.invoices.filter(x => x.id !== id); saveData(); renderCurrentView(); showToast('Faktur dihapus.'); }); }
-    function deleteQuote(id) { confirmAction('Hapus penawaran ini?', () => { db.quotes = db.quotes.filter(x => x.id !== id); saveData(); renderCurrentView(); showToast('Penawaran dihapus.'); }); }
+    function deleteInvoice(id) { confirmAction('Hapus faktur ini?', () => { db.invoices = db.invoices.filter(x => x.id !== id); saveData(); renderCurrentView(); }); }
+    function deleteQuote(id) { confirmAction('Hapus penawaran ini?', () => { db.quotes = db.quotes.filter(x => x.id !== id); saveData(); renderCurrentView(); }); }
     function convertQuoteToInvoice(qtId) {
       const qt = db.quotes.find(x => x.id === qtId);
       if (!qt) return;
-      const newInv = { ...cloneObj(qt), id: genId('inv'), number: generateDocNumber('invoice'), date: todayISO(), status: 'Belum Bayar' };
-      qt.status = 'Terkonversi'; db.invoices.unshift(newInv); saveData(); showToast(`Dikonversi menjadi ${newInv.number}.`); navigate('invoices');
+      qt.status = 'Terkonversi';
+      db.invoices.unshift({ ...cloneObj(qt), id: genId('inv'), number: generateDocNumber('invoice'), date: todayISO(), status: 'Belum Bayar' });
+      saveData(); navigate('invoices');
     }
 
-    function openCustomerModal(id = null) {
-      const c = id ? db.customers.find(x => x.id === id) : { name: '', phone: '', address: '' };
-      openModal(`
-        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between"><h3 class="text-base font-bold">${id ? 'Edit' : 'Tambah'} Pelanggan</h3><button onclick="closeModal()" class="p-2 rounded-lg text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="p-5 space-y-3">
-          <div><label class="block text-xs font-semibold mb-1">Nama Pelanggan *</label><input id="custName" type="text" value="${escapeHtml(c.name)}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          <div><label class="block text-xs font-semibold mb-1">No. HP / WhatsApp</label><input id="custPhone" type="text" value="${escapeHtml(c.phone || '')}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          <div><label class="block text-xs font-semibold mb-1">Alamat</label><textarea id="custAddress" rows="2" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${escapeHtml(c.address || '')}</textarea></div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Batal</button><button onclick="saveCustomer('${id || ''}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div>
-      `, 'max-w-md');
-    }
-
-    function saveCustomer(id) {
-      const name = document.getElementById('custName').value.trim();
-      if (!name) return showToast('Nama pelanggan wajib diisi.', 'error');
-      const payload = { id: id || genId('cust'), name, phone: document.getElementById('custPhone').value.trim(), address: document.getElementById('custAddress').value.trim() };
-      const idx = db.customers.findIndex(x => x.id === id);
-      if (idx >= 0) db.customers[idx] = payload; else db.customers.unshift(payload);
-      saveData(); closeModal(); renderCurrentView(); showToast('Data pelanggan disimpan.');
-    }
-
-    function deleteCustomer(id) { confirmAction('Hapus pelanggan ini?', () => { db.customers = db.customers.filter(x => x.id !== id); saveData(); renderCurrentView(); showToast('Pelanggan dihapus.'); }); }
-
-    function openItemModal(id = null) {
-      const it = id ? db.items.find(x => x.id === id) : { name: '', category: 'Jasa Bengkel', unit: 'pcs', price: 0 };
-      openModal(`
-        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between"><h3 class="text-base font-bold">${id ? 'Edit' : 'Tambah'} Katalog</h3><button onclick="closeModal()" class="p-2 rounded-lg text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="p-5 space-y-3">
-          <div><label class="block text-xs font-semibold mb-1">Nama Jasa / Sparepart *</label><input id="itemName" type="text" value="${escapeHtml(it.name)}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold mb-1">Kategori</label><select id="itemCategory" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${['Jasa Bengkel', 'Sparepart', 'Service Elektronik', 'Lainnya'].map(cat => `<option value="${cat}" ${it.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}</select></div>
-            <div><label class="block text-xs font-semibold mb-1">Satuan</label><input id="itemUnit" type="text" value="${escapeHtml(it.unit || 'pcs')}" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          </div>
-          <div><label class="block text-xs font-semibold mb-1">Harga (Rp)</label><input id="itemPrice" type="number" min="0" value="${Number(it.price) || 0}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Batal</button><button onclick="saveItem('${id || ''}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div>
-      `, 'max-w-md');
-    }
-
-    function saveItem(id) {
-      const name = document.getElementById('itemName').value.trim();
-      if (!name) return showToast('Nama item wajib diisi.', 'error');
-      const payload = { id: id || genId('itm'), name, category: document.getElementById('itemCategory').value, unit: document.getElementById('itemUnit').value.trim() || 'pcs', price: Math.max(0, Number(document.getElementById('itemPrice').value) || 0) };
-      const idx = db.items.findIndex(x => x.id === id);
-      if (idx >= 0) db.items[idx] = payload; else db.items.unshift(payload);
-      saveData(); closeModal(); renderCurrentView(); showToast('Katalog diperbarui.');
-    }
-
-    function deleteItem(id) { confirmAction('Hapus item dari katalog?', () => { db.items = db.items.filter(x => x.id !== id); saveData(); renderCurrentView(); showToast('Item dihapus.'); }); }
-
-    function openExpenseModal(id = null) {
-      const ex = id ? db.expenses.find(x => x.id === id) : { date: todayISO(), title: '', category: 'Belanja Part', amount: 0 };
-      openModal(`
-        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between"><h3 class="text-base font-bold">${id ? 'Edit' : 'Catat'} Pengeluaran</h3><button onclick="closeModal()" class="p-2 rounded-lg text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="p-5 space-y-3">
-          <div><label class="block text-xs font-semibold mb-1">Tanggal</label><input id="expDate" type="date" value="${escapeHtml(ex.date)}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          <div><label class="block text-xs font-semibold mb-1">Keterangan *</label><input id="expTitle" type="text" value="${escapeHtml(ex.title)}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold mb-1">Kategori</label><select id="expCategory" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${['Belanja Part', 'Perkakas', 'Operasional', 'Listrik/Air', 'Lainnya'].map(cat => `<option value="${cat}" ${ex.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}</select></div>
-            <div><label class="block text-xs font-semibold mb-1">Nominal (Rp)</label><input id="expAmount" type="number" min="0" value="${Number(ex.amount) || 0}" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
-          </div>
-        </div>
-        <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Batal</button><button onclick="saveExpense('${id || ''}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div>
-      `, 'max-w-md');
-    }
-
-    function saveExpense(id) {
-      const title = document.getElementById('expTitle').value.trim();
-      if (!title) return showToast('Keterangan pengeluaran wajib diisi.', 'error');
-      const payload = { id: id || genId('exp'), date: document.getElementById('expDate').value || todayISO(), title, category: document.getElementById('expCategory').value, amount: Math.max(0, Number(document.getElementById('expAmount').value) || 0) };
-      const idx = db.expenses.findIndex(x => x.id === id);
-      if (idx >= 0) db.expenses[idx] = payload; else db.expenses.unshift(payload);
-      saveData(); closeModal(); renderCurrentView(); showToast('Pengeluaran dicatat.');
-    }
-
-    function deleteExpense(id) { confirmAction('Hapus catatan pengeluaran ini?', () => { db.expenses = db.expenses.filter(x => x.id !== id); saveData(); renderCurrentView(); showToast('Pengeluaran dihapus.'); }); }
+    function openCustomerModal() { openModal(`<div class="p-5 space-y-3"><h3 class="font-bold">Tambah Pelanggan</h3><input id="custName" placeholder="Nama" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border" /><input id="custPhone" placeholder="No. WA" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs bg-slate-200">Batal</button><button onclick="db.customers.unshift({id:genId('cust'),name:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim()});saveData();closeModal();renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div></div>`, 'max-w-md'); }
+    function deleteCustomer(id) { db.customers = db.customers.filter(x => x.id !== id); saveData(); renderCurrentView(); }
+    function openItemModal() { openModal(`<div class="p-5 space-y-3"><h3 class="font-bold">Tambah Item</h3><input id="itemName" placeholder="Nama jasa/part" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border" /><input id="itemPrice" type="number" placeholder="Harga" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs bg-slate-200">Batal</button><button onclick="db.items.unshift({id:genId('itm'),name:document.getElementById('itemName').value.trim(),price:Number(document.getElementById('itemPrice').value)||0});saveData();closeModal();renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div></div>`, 'max-w-md'); }
+    function deleteItem(id) { db.items = db.items.filter(x => x.id !== id); saveData(); renderCurrentView(); }
+    function openExpenseModal() { openModal(`<div class="p-5 space-y-3"><h3 class="font-bold">Catat Pengeluaran</h3><input id="expTitle" placeholder="Keterangan" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border" /><input id="expAmount" type="number" placeholder="Nominal" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border" /><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs bg-slate-200">Batal</button><button onclick="db.expenses.unshift({id:genId('exp'),date:todayISO(),title:document.getElementById('expTitle').value.trim(),amount:Number(document.getElementById('expAmount').value)||0});saveData();closeModal();renderCurrentView();" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div></div>`, 'max-w-md'); }
+    function deleteExpense(id) { db.expenses = db.expenses.filter(x => x.id !== id); saveData(); renderCurrentView(); }
 
     // =========================================================
-    // NOTA CETAK THERMAL + AUTO-FIT PDF CENTER
+    // PDF MURNI (%PDF-1.4) + CANVAS 2D (ANTI ERROR & CENTER)
     // =========================================================
     function getSelectedPaperSize() {
       return document.getElementById('pdfPaperSelect')?.value || db.settings.paperSize || 'auto';
     }
 
     function onPaperSizeChange(val) {
-      db.settings.paperSize = val;
-      saveData();
+      db.settings.paperSize = val; saveData();
       const paper = document.getElementById('thermalPrintArea');
       if (!paper) return;
       paper.style.maxWidth = val === '58mm' ? '58mm' : '80mm';
@@ -1474,20 +715,20 @@
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 240 / img.width);
+          const scale = Math.min(1, 240 / Math.max(1, img.width));
           canvas.width = Math.max(1, Math.round(img.width * scale));
           canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const d = imageData.data;
+          const id = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = id.data;
           for (let i = 0; i < d.length; i += 4) {
-            const val = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) > 140 ? 255 : 0;
-            d[i] = val; d[i + 1] = val; d[i + 2] = val; d[i + 3] = 255;
+            const v = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) > 140 ? 255 : 0;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
           }
-          ctx.putImageData(imageData, 0, 0);
+          ctx.putImageData(id, 0, 0);
           thermalBwLogoCache = canvas.toDataURL('image/png');
           thermalBwLogoKey = src;
           callback(thermalBwLogoCache);
@@ -1497,168 +738,267 @@
       img.src = src;
     }
 
-    function buildThermalText(inv) {
-      const tot = calcDocTotals(inv);
-      const lines = [db.settings.name.toUpperCase(), db.settings.subName];
-      if (db.settings.address) lines.push(db.settings.address);
-      if (db.settings.phone) lines.push('WA: ' + db.settings.phone);
-      lines.push('--------------------------------', `No   : ${inv.number}`, `Tgl  : ${formatDateID(inv.date)}`, `Plgn : ${getCustomerName(inv.customerId)}`);
-      if (inv.unit) lines.push(`Unit : ${inv.unit}`);
-      if (inv.serialNumber) lines.push(`Plat/SN: ${inv.serialNumber}`);
-      if (inv.complaint) lines.push(`Keluhan: ${inv.complaint}`);
-      lines.push(`Status : ${inv.status}`, '--------------------------------');
-      inv.items.forEach(it => {
-        lines.push(it.name);
-        lines.push(`${it.qty} x ${formatRp(it.price)} = ${formatRp((Number(it.qty) || 0) * (Number(it.price) || 0))}`);
+    function loadImageForCanvas(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        if (!src.startsWith('data:') && !src.startsWith('blob:')) img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => {
+          const fb = new Image();
+          fb.onload = () => resolve(fb);
+          fb.onerror = () => resolve(null);
+          fb.src = FALLBACK_LOGO_SVG;
+        };
+        img.src = src;
       });
-      lines.push('--------------------------------', `Subtotal : ${formatRp(tot.subtotal)}`);
-      if (tot.discount > 0) lines.push(`Diskon   : -${formatRp(tot.discount)}`);
-      if (tot.taxEnabled) lines.push(`PPN ${tot.taxRate}% : ${formatRp(tot.taxAmount)}`);
-      lines.push(`TOTAL    : ${formatRp(tot.total)}`, '--------------------------------');
-      if (inv.warranty) lines.push(`Garansi: ${inv.warranty}`);
-      if (db.settings.defaultWarrantyNote) lines.push(db.settings.defaultWarrantyNote);
-      if (db.settings.footerNote) lines.push(db.settings.footerNote);
-      return lines.join('\n');
     }
 
-    function buildStandaloneNotaHtml(inv, paperSize = 'auto') {
-      const tot = calcDocTotals(inv);
-      const custName = escapeHtml(getCustomerName(inv.customerId));
-      const rawLogo = thermalBwLogoCache || getActiveLogoSrc();
-      const logoSrc = escapeHtml(rawLogo && rawLogo.length < 180000 ? rawLogo : FALLBACK_LOGO_SVG);
-      const fallbackSrc = escapeHtml(FALLBACK_LOGO_SVG);
-      const paperWidth = paperSize === '58mm' ? '58mm' : '80mm';
-      const pageRule = paperSize === 'a4' ? 'size: A4 portrait; margin: 10mm;' : paperSize === 'a5' ? 'size: A5 portrait; margin: 8mm;' : `size: ${paperWidth} auto; margin: 2mm;`;
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      if (!words.length) return [''];
+      const lines = [];
+      let line = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const test = line + ' ' + words[i];
+        if (ctx.measureText(test).width <= maxWidth) line = test;
+        else { lines.push(line); line = words[i]; }
+      }
+      lines.push(line);
+      return lines;
+    }
 
-      return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" /><title>Nota ${escapeHtml(inv.number)}</title><style>*{box-sizing:border-box}body{margin:0;padding:16px;background:#e2e8f0;font-family:"Courier New",Courier,monospace;color:#000;display:flex;flex-direction:column;align-items:center}.paper{width:${paperWidth};max-width:100%;margin:0 auto;background:#fff;padding:4mm 3mm;font-size:${paperSize === '58mm' ? '10px' : '11px'};line-height:1.35}.dash{border-top:1px dashed #000;margin:6px 0}table{width:100%;border-collapse:collapse;font-size:10px}@page{${pageRule}}</style></head><body><div class="paper"><div style="text-align:center"><img src="${logoSrc}" onerror="this.onerror=null;this.src='${fallbackSrc}';" style="width:36mm;max-width:100%;max-height:26mm;object-fit:contain;margin:0 auto 4px;display:block" /><div style="font-weight:700">${escapeHtml(db.settings.name)}</div><div>${escapeHtml(db.settings.subName)}</div></div><div class="dash"></div><div>No: ${escapeHtml(inv.number)}<br>Tgl: ${escapeHtml(formatDateID(inv.date))}<br>Plgn: ${custName}</div><div class="dash"></div><table>${inv.items.map(it => `<tr><td>${escapeHtml(it.name)} (${it.qty}x)</td><td style="text-align:right">${escapeHtml(formatRp((Number(it.qty)||0)*(Number(it.price)||0)))}</td></tr>`).join('')}</table><div class="dash"></div><div style="text-align:right;font-weight:700">TOTAL: ${escapeHtml(formatRp(tot.total))}</div></div></body></html>`;
+    async function renderNotaCanvasDirect(inv, paperSize = 'auto') {
+      const tot = calcDocTotals(inv);
+      const is58 = paperSize === '58mm';
+      const width = is58 ? 440 : 600;
+      const pad = 24;
+      const innerW = width - pad * 2;
+      const fontSize = is58 ? 19 : 22;
+
+      const bwLogoSrc = await new Promise((res) => convertLogoToThermalBW(getActiveLogoSrc(), (u) => res(u || getActiveLogoSrc())));
+      const logoImg = await loadImageForCanvas(bwLogoSrc);
+
+      const measure = document.createElement('canvas').getContext('2d');
+      measure.font = `bold ${fontSize}px "Courier New", Courier, monospace`;
+
+      const rowBlocks = [];
+      const pushLines = (text, opts = {}) => {
+        measure.font = `${opts.bold ? 'bold ' : ''}${opts.size || fontSize}px "Courier New", Courier, monospace`;
+        wrapCanvasText(measure, text, innerW).forEach(l => rowBlocks.push({ type: 'text', text: l, ...opts }));
+      };
+      const pushPair = (left, right, opts = {}) => {
+        rowBlocks.push({ type: 'pair', left, right, ...opts });
+      };
+      const pushDash = () => rowBlocks.push({ type: 'dash' });
+
+      if (logoImg) {
+        const ratio = logoImg.height / Math.max(1, logoImg.width);
+        const lw = is58 ? 180 : 230;
+        const lh = Math.min(180, Math.round(lw * ratio));
+        rowBlocks.push({ type: 'logo', img: logoImg, w: lw, h: lh });
+      }
+      pushLines(db.settings.name || defaultData.settings.name, { bold: true, align: 'center', size: fontSize + 2 });
+      pushLines(db.settings.subName || '', { bold: true, align: 'center', size: fontSize - 1 });
+      if (db.settings.address) pushLines(db.settings.address, { align: 'center', size: fontSize - 3 });
+      if (db.settings.phone) pushLines(`Telp/WA: ${db.settings.phone}`, { align: 'center', size: fontSize - 3 });
+      pushDash();
+      pushLines(`No. Nota : ${inv.number}`);
+      pushLines(`Tanggal  : ${formatDateID(inv.date)}`);
+      pushLines(`Pelanggan: ${getCustomerName(inv.customerId)}`);
+      if (inv.unit) pushLines(`Unit     : ${inv.unit}`);
+      if (inv.serialNumber) pushLines(`Plat/SN  : ${inv.serialNumber}`);
+      if (inv.complaint) pushLines(`Keluhan  : ${inv.complaint}`);
+      pushLines(`Status   : ${inv.status}`);
+      pushDash();
+      inv.items.forEach(it => {
+        const qty = Number(it.qty) || 0;
+        const price = Number(it.price) || 0;
+        pushLines(it.name, { bold: true, size: fontSize - 1 });
+        pushPair(`${qty} x ${formatRp(price)}`, formatRp(qty * price), { size: fontSize - 1 });
+      });
+      pushDash();
+      pushPair('Subtotal', formatRp(tot.subtotal), { size: fontSize - 1 });
+      if (tot.discount > 0) pushPair('Diskon', `-${formatRp(tot.discount)}`, { size: fontSize - 1 });
+      if (tot.taxEnabled) pushPair(`PPN (${tot.taxRate}%)`, formatRp(tot.taxAmount), { size: fontSize - 1 });
+      pushPair('TOTAL', formatRp(tot.total), { bold: true, size: fontSize + 4 });
+      pushDash();
+      if (inv.warranty) pushLines(`Garansi: ${inv.warranty}`, { bold: true, align: 'center', size: fontSize - 3 });
+      if (db.settings.defaultWarrantyNote) pushLines(db.settings.defaultWarrantyNote, { align: 'center', size: fontSize - 4 });
+      if (db.settings.footerNote) pushLines(db.settings.footerNote, { bold: true, align: 'center', size: fontSize - 3 });
+
+      let height = pad * 2;
+      rowBlocks.forEach(b => {
+        if (b.type === 'logo') height += b.h + 14;
+        else if (b.type === 'dash') height += 24;
+        else height += (b.size || fontSize) * 1.42;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = Math.max(240, Math.ceil(height));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#000000';
+
+      let y = pad;
+      for (const b of rowBlocks) {
+        if (b.type === 'logo') {
+          ctx.drawImage(b.img, Math.round((width - b.w) / 2), y, b.w, b.h);
+          y += b.h + 14;
+        } else if (b.type === 'dash') {
+          ctx.save();
+          ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(pad, y + 10);
+          ctx.lineTo(width - pad, y + 10);
+          ctx.stroke();
+          ctx.restore();
+          y += 24;
+        } else if (b.type === 'pair') {
+          const sz = b.size || fontSize;
+          ctx.font = `${b.bold ? 'bold ' : ''}${sz}px "Courier New", Courier, monospace`;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          ctx.fillText(b.left, pad, y);
+          ctx.textAlign = 'right';
+          ctx.fillText(b.right, width - pad, y);
+          y += sz * 1.42;
+        } else {
+          const sz = b.size || fontSize;
+          ctx.font = `${b.bold ? 'bold ' : ''}${sz}px "Courier New", Courier, monospace`;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = b.align || 'left';
+          const x = b.align === 'center' ? width / 2 : pad;
+          ctx.fillText(b.text, x, y);
+          y += sz * 1.42;
+        }
+      }
+      return canvas;
+    }
+
+    function canvasToJpegBytes(canvas, quality = 0.9) {
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function buildDirectPdfBlob(jpegBytes, imgW, imgH, pageWmm, pageHmm, marginXmm, marginYmm) {
+      const pt = 72 / 25.4;
+      const pageWpt = pageWmm * pt;
+      const pageHpt = pageHmm * pt;
+      const availW = Math.max(10, (pageWmm - marginXmm * 2) * pt);
+      const availH = Math.max(10, (pageHmm - marginYmm * 2) * pt);
+      const ratio = imgH / Math.max(1, imgW);
+      let drawW = availW;
+      let drawH = drawW * ratio;
+      if (drawH > availH) { drawH = availH; drawW = drawH / ratio; }
+      const xPt = (pageWpt - drawW) / 2;
+      const yPt = (pageHpt - drawH) / 2;
+
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let len = 0;
+      const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); len += b.length; };
+      const pushBytes = (b) => { chunks.push(b); len += b.length; };
+      const addObj = (num, hdr, body, ftr = '') => {
+        offsets[num] = len;
+        pushStr(`${num} 0 obj\n${hdr}`);
+        if (body) pushBytes(body);
+        if (ftr) pushStr(ftr);
+        pushStr('\nendobj\n');
+      };
+
+      pushStr('%PDF-1.4\n');
+      addObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+      addObj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+      addObj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWpt.toFixed(2)} ${pageHpt.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+      addObj(4, `<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`, jpegBytes, '\nendstream');
+      const content = `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${xPt.toFixed(2)} ${yPt.toFixed(2)} cm /Im0 Do Q`;
+      addObj(5, `<< /Length ${enc.encode(content).length} >>\nstream\n${content}\nendstream`);
+
+      const xref = len;
+      pushStr('xref\n0 6\n0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+      return new Blob(chunks, { type: 'application/pdf' });
     }
 
     async function generateThermalPdfFile(inv, paperSize = 'auto') {
-      const sourceArea = document.getElementById('thermalPrintArea');
-      if (!sourceArea) throw new Error('Area nota tidak ditemukan');
-
-      const bwLogoSrc = await new Promise((resolve) => {
-        convertLogoToThermalBW(getActiveLogoSrc(), (dataUrl) => {
-          const imgEl = document.getElementById('thermalLogoEl');
-          if (imgEl && dataUrl) imgEl.src = dataUrl;
-          resolve(dataUrl || getActiveLogoSrc());
-        });
-      });
-
+      const canvas = await renderNotaCanvasDirect(inv, paperSize);
       const is58 = paperSize === '58mm';
-      const baseWidthPx = is58 ? 220 : 302;
-      const innerWidthPx = is58 ? 204 : 282;
+      const ratio = canvas.height / Math.max(1, canvas.width);
+      let pageW = is58 ? 58 : 80;
+      let marginX = 3, marginY = 4;
+      let pageH = Math.max(is58 ? 85 : 95, Math.ceil((pageW - marginX * 2) * ratio + marginY * 2));
+      if (paperSize === 'a4') { pageW = 210; pageH = 297; marginX = 12; marginY = 12; }
+      else if (paperSize === 'a5') { pageW = 148; pageH = 210; marginX = 10; marginY = 10; }
+      const jpegBytes = canvasToJpegBytes(canvas, 0.9);
+      const blob = buildDirectPdfBlob(jpegBytes, canvas.width, canvas.height, pageW, pageH, marginX, marginY);
+      const fileName = `${(inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_')}-${paperSize}.pdf`;
+      return { blob, file: new File([blob], fileName, { type: 'application/pdf' }), fileName };
+    }
 
-      const stage = document.createElement('div');
-      stage.style.cssText = `position:fixed;left:0;top:0;width:${baseWidthPx}px;background:#ffffff;color:#000000;padding:8px;z-index:-9999;opacity:0.01;pointer-events:none;overflow:visible;`;
-
-      const clone = sourceArea.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.style.cssText = `box-sizing:border-box;display:block;width:${innerWidthPx}px;max-width:${innerWidthPx}px;margin:0 auto;padding:6px;background:#ffffff;color:#000000;box-shadow:none;border-radius:0;font-family:"Courier New",Courier,monospace;font-size:${is58 ? '10px' : '11px'};line-height:1.35;overflow:visible;`;
-
-      const cloneImg = clone.querySelector('img');
-      if (cloneImg) {
-        cloneImg.removeAttribute('id');
-        cloneImg.classList.remove('thermal-logo-bw');
-        cloneImg.removeAttribute('onerror');
-        cloneImg.style.cssText = `display:block;width:${is58 ? '96px' : '132px'};max-width:100%;max-height:${is58 ? '72px' : '94px'};height:auto;object-fit:contain;margin:0 auto 6px auto;`;
-        cloneImg.src = bwLogoSrc;
-        if (!cloneImg.complete) await new Promise((res) => { cloneImg.onload = res; cloneImg.onerror = res; });
-      }
-
-      stage.appendChild(clone);
-      document.body.appendChild(stage);
-
-      try {
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const contentW = Math.max(clone.getBoundingClientRect().width, clone.scrollWidth, innerWidthPx);
-        const contentH = Math.max(clone.getBoundingClientRect().height, clone.scrollHeight);
-
-        const worker = window.html2pdf()
-          .set({
-            margin: 0,
-            image: { type: 'png', quality: 1 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, x: 0, y: 0, width: Math.ceil(contentW), height: Math.ceil(contentH), windowWidth: Math.ceil(baseWidthPx + 16), logging: false }
-          })
-          .from(clone)
-          .toCanvas();
-
-        const canvas = await worker.get('canvas');
-        const imgData = canvas.toDataURL('image/png');
-        const ratio = canvas.height / Math.max(1, canvas.width);
-        const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
-        const fileName = `${safeNum}-${paperSize}.pdf`;
-
-        let jsPdfFormat, pageW, pageH, marginX = 3, marginY = 4;
-        if (paperSize === 'a4') { pageW = 210; pageH = 297; jsPdfFormat = 'a4'; marginX = 12; marginY = 12; }
-        else if (paperSize === 'a5') { pageW = 148; pageH = 210; jsPdfFormat = 'a5'; marginX = 10; marginY = 10; }
-        else { pageW = is58 ? 58 : 80; pageH = Math.max(is58 ? 85 : 95, Math.ceil((pageW - marginX * 2) * ratio + marginY * 2)); jsPdfFormat = [pageW, pageH]; }
-
-        const pdfInstance = await worker.toPdf().get('pdf');
-        const doc = new pdfInstance.constructor({ unit: 'mm', format: jsPdfFormat, orientation: 'portrait' });
-
-        let drawW = pageW - marginX * 2;
-        let drawH = drawW * ratio;
-        if ((paperSize === 'a4' || paperSize === 'a5') && drawH > pageH - marginY * 2) {
-          drawH = pageH - marginY * 2;
-          drawW = drawH / ratio;
-        }
-        const offsetX = Math.max(0, (pageW - drawW) / 2);
-        const offsetY = (paperSize === 'a4' || paperSize === 'a5') ? Math.max(marginY, (pageH - drawH) / 2) : marginY;
-
-        doc.addImage(imgData, 'PNG', offsetX, offsetY, drawW, drawH, undefined, 'FAST');
-        const blob = new Blob([doc.output('blob')], { type: 'application/pdf' });
-        return { blob, file: new File([blob], fileName, { type: 'application/pdf' }), fileName };
-      } finally {
-        stage.remove();
-      }
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fileName; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
 
     async function handleInvoicePdf(invId, mode = 'view') {
+      if (pdfBusy) return;
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
+      pdfBusy = true;
       const paperSize = getSelectedPaperSize();
       const btns = ['btnViewPdf', 'btnDownloadPdf', 'btnSharePdf'].map(id => document.getElementById(id)).filter(Boolean);
       btns.forEach(b => { b.disabled = true; });
+      const preWin = mode === 'view' ? window.open('', '_blank') : null;
 
       try {
+        const { blob, file, fileName } = await generateThermalPdfFile(inv, paperSize);
         if (mode === 'view') {
-          try {
-            const { blob } = await generateThermalPdfFile(inv, paperSize);
-            const url = URL.createObjectURL(blob);
-            const win = window.open(url, '_blank');
-            setTimeout(() => URL.revokeObjectURL(url), 120000);
-            if (win) { showToast(`PDF (${paperSize.toUpperCase()}) dibuka.`); return; }
-          } catch (e) {}
-          const blob = new Blob([buildStandaloneNotaHtml(inv, paperSize)], { type: 'text/html;charset=utf-8' });
           const url = URL.createObjectURL(blob);
-          window.open(url, '_blank');
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          if (preWin) preWin.location.href = url;
+          else window.location.href = url;
+          setTimeout(() => URL.revokeObjectURL(url), 120000);
+          showToast(`PDF (${paperSize.toUpperCase()}) siap dibuka.`);
           return;
         }
-
-        const { blob, file, fileName } = await generateThermalPdfFile(inv, paperSize);
         if (mode === 'download') {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          triggerBlobDownload(blob, fileName);
           showToast(`PDF ${fileName} diunduh.`);
           return;
         }
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ title: fileName, text: `Nota ${inv.number}`, files: [file] });
         } else {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          triggerBlobDownload(blob, fileName);
+          showToast('Perangkat tidak mendukung share file PDF; file diunduh.');
         }
       } catch (err) {
-        if (err?.name !== 'AbortError') showToast('Gagal memproses PDF.', 'error');
+        if (preWin) { try { preWin.close(); } catch (e) {} }
+        if (err?.name !== 'AbortError') showToast(`Gagal memproses PDF: ${err?.message || 'error'}`, 'error');
       } finally {
+        pdfBusy = false;
         btns.forEach(b => { b.disabled = false; });
       }
+    }
+
+    function buildThermalText(inv) {
+      const tot = calcDocTotals(inv);
+      const lines = [db.settings.name.toUpperCase(), db.settings.subName, '--------------------------------', `No: ${inv.number}`, `Tgl: ${formatDateID(inv.date)}`, `Plgn: ${getCustomerName(inv.customerId)}`, '--------------------------------'];
+      inv.items.forEach(it => lines.push(`${it.name} (${it.qty}x) = ${formatRp((Number(it.qty) || 0) * (Number(it.price) || 0))}`));
+      lines.push('--------------------------------', `TOTAL: ${formatRp(tot.total)}`);
+      return lines.join('\n');
     }
 
     function previewThermal(invId) {
@@ -1672,7 +1012,7 @@
         <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 no-print">
           <h3 class="text-sm font-bold">Pratinjau Nota Thermal</h3>
           <div class="flex items-center gap-2">
-            <select id="pdfPaperSelect" onchange="onPaperSizeChange(this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <select id="pdfPaperSelect" onchange="onPaperSizeChange(this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border">
               <option value="auto" ${paperSize === 'auto' ? 'selected' : ''}>Auto (80mm Pas)</option>
               <option value="80mm" ${paperSize === '80mm' ? 'selected' : ''}>Thermal 80mm</option>
               <option value="58mm" ${paperSize === '58mm' ? 'selected' : ''}>Thermal 58mm</option>
@@ -1732,36 +1072,23 @@
         </div>
       `, 'max-w-lg');
 
-      convertLogoToThermalBW(getActiveLogoSrc(), (bwDataUrl) => {
-        const imgEl = document.getElementById('thermalLogoEl');
-        if (imgEl && bwDataUrl) imgEl.src = bwDataUrl;
+      convertLogoToThermalBW(getActiveLogoSrc(), (bw) => {
+        const el = document.getElementById('thermalLogoEl');
+        if (el && bw) el.src = bw;
       });
     }
 
     function copyThermalReceipt(invId) {
       const inv = db.invoices.find(x => x.id === invId);
-      if (!inv) return;
-      navigator.clipboard?.writeText(buildThermalText(inv)).then(() => showToast('Teks struk disalin.'));
+      if (inv) navigator.clipboard?.writeText(buildThermalText(inv)).then(() => showToast('Teks struk disalin.'));
     }
 
     function updateManifestIcon() {
       document.getElementById('dynamicManifestLink')?.remove();
       const iconUrl = db.settings.logoDataUrl || new URL(`${DEFAULT_LOGO_PATH}?v=${LOGO_CACHE_BUSTER}_${db.settings.logoVersion || 1}`, window.location.href).href;
-      const manifest = {
-        name: 'WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI by NWProject',
-        short_name: 'NWProject',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0f172a',
-        theme_color: '#0f172a',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }
-        ]
-      };
+      const manifest = { name: 'WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI by NWProject', short_name: 'NWProject', start_url: '.', display: 'standalone', background_color: '#0f172a', theme_color: '#0f172a', icons: [{ src: iconUrl, sizes: '192x192', type: 'image/png' }, { src: iconUrl, sizes: '512x512', type: 'image/png' }] };
       const link = document.createElement('link');
-      link.id = 'dynamicManifestLink';
-      link.rel = 'manifest';
+      link.id = 'dynamicManifestLink'; link.rel = 'manifest';
       link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
       document.head.appendChild(link);
     }
@@ -1769,24 +1096,10 @@
     function initPWA() {
       updateManifestIcon();
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        const swCode = `
-          self.addEventListener('install', () => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', (e) => {
-            if (e.request.url.includes('logo1.png')) {
-              e.respondWith(fetch(e.request, { cache: 'reload' }).catch(() => caches.match(e.request)));
-              return;
-            }
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          });
-        `;
-        try { navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {}); } catch (e) {}
+        const sw = `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));`;
+        try { navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: 'application/javascript' }))).catch(() => {}); } catch (e) {}
       }
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        document.getElementById('pwaInstallBtnSidebar')?.classList.remove('hidden');
-      });
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById('pwaInstallBtnSidebar')?.classList.remove('hidden'); });
     }
 
     function triggerPwaInstall() {
@@ -1796,22 +1109,10 @@
     }
 
     function openPwaGuideModal() {
-      openModal(`
-        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between"><h3 class="text-base font-bold">Pasang Aplikasi (PWA)</h3><button onclick="closeModal()" class="p-2 rounded-lg text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
-        <div class="p-5 space-y-3 text-xs sm:text-sm">
-          <p><strong>Android Chrome:</strong> Ketuk <strong>⋮ &rarr; Tambahkan ke Layar Utama / Install aplikasi</strong>.</p>
-          <p><strong>PC Chrome/Edge:</strong> Klik ikon <strong>Install</strong> di ujung kanan address bar.</p>
-        </div>
-        <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Mengerti</button></div>
-      `, 'max-w-md');
+      openModal(`<div class="p-5 space-y-3 text-xs sm:text-sm"><h3 class="font-bold">Pasang Aplikasi (PWA)</h3><p>Android Chrome: <strong>⋮ &rarr; Tambahkan ke Layar Utama / Install aplikasi</strong>.</p><p>PC Chrome/Edge: klik ikon <strong>Install</strong> di address bar.</p><div class="flex justify-end"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Mengerti</button></div></div>`, 'max-w-md');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      syncBrandUI();
-      initPWA();
-      renderCurrentView();
-    });
+    window.addEventListener('DOMContentLoaded', () => { initTheme(); syncBrandUI(); initPWA(); renderCurrentView(); });
   </script>
 </body>
 </html>
