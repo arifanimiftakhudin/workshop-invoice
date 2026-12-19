@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI by NWProject</title>
-  <meta name="description" content="Aplikasi invoicing, penawaran, dan cetak nota thermal 80mm untuk bengkel & service elektronik ringan." />
+  <meta name="description" content="Aplikasi invoicing, penawaran, laporan keuangan, dan cetak nota thermal 80mm untuk bengkel & service elektronik ringan." />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -173,6 +173,10 @@
         <i class="fa-solid fa-receipt w-5 text-center"></i>
         <span>Pengeluaran</span>
       </button>
+      <button data-nav="reports" onclick="navigate('reports')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
+        <i class="fa-solid fa-chart-line w-5 text-center"></i>
+        <span>Laporan</span>
+      </button>
       <button data-nav="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors">
         <i class="fa-solid fa-gear w-5 text-center"></i>
         <span>Pengaturan & Logo</span>
@@ -237,9 +241,9 @@
       <i class="fa-solid fa-file-invoice-dollar text-sm mb-0.5"></i>
       <span>Faktur</span>
     </button>
-    <button data-mnav="quotes" onclick="navigate('quotes')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
-      <i class="fa-solid fa-file-signature text-sm mb-0.5"></i>
-      <span>Tawaran</span>
+    <button data-mnav="reports" onclick="navigate('reports')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
+      <i class="fa-solid fa-chart-line text-sm mb-0.5"></i>
+      <span>Laporan</span>
     </button>
     <button data-mnav="items" onclick="navigate('items')" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold">
       <i class="fa-solid fa-screwdriver-wrench text-sm mb-0.5"></i>
@@ -515,6 +519,7 @@
         customers: 'Data Pelanggan',
         items: 'Katalog Jasa & Sparepart',
         expenses: 'Catatan Pengeluaran',
+        reports: 'Laporan Keuangan',
         settings: 'Pengaturan & Logo'
       };
       const titleEl = document.getElementById('pageTitle');
@@ -590,6 +595,7 @@
         case 'customers': main.innerHTML = renderCustomersView(); break;
         case 'items': main.innerHTML = renderItemsView(); break;
         case 'expenses': main.innerHTML = renderExpensesView(); break;
+        case 'reports': main.innerHTML = renderReportsView(); break;
         case 'settings': main.innerHTML = renderSettingsView(); break;
       }
     }
@@ -606,7 +612,7 @@
           <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-slate-800 to-navy-900 text-white p-5 sm:p-6 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amberbrand-400">
-                <i class="fa-solid fa-bolt"></i> Siap Digunakan dari Awal
+                <i class="fa-solid fa-bolt"></i> Siap Digunakan
               </span>
               <h3 class="text-lg sm:text-xl font-extrabold">${escapeHtml(db.settings.name)}</h3>
               <p class="text-xs sm:text-sm text-slate-300">${escapeHtml(db.settings.subName)} — Bengkel & Service Elektronik Ringan</p>
@@ -615,8 +621,8 @@
               <button onclick="openInvoiceModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950 flex items-center gap-2">
                 <i class="fa-solid fa-plus"></i> Buat Faktur
               </button>
-              <button onclick="openQuoteModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white flex items-center gap-2">
-                <i class="fa-solid fa-file-signature"></i> Penawaran
+              <button onclick="navigate('reports')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white flex items-center gap-2">
+                <i class="fa-solid fa-chart-line"></i> Laporan
               </button>
             </div>
           </div>
@@ -720,9 +726,7 @@
     function renderDashboardChart() {
       const canvas = document.getElementById('dashboardChart');
       if (!canvas || typeof Chart === 'undefined') return;
-      if (dashboardChartInstance) {
-        dashboardChartInstance.destroy();
-      }
+      if (dashboardChartInstance) dashboardChartInstance.destroy();
       const isDark = document.documentElement.classList.contains('dark');
       const totalPaid = db.invoices.filter(i => i.status === 'Lunas').reduce((s, i) => s + calcDocTotals(i).total, 0);
       const totalUnpaid = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses').reduce((s, i) => s + calcDocTotals(i).total, 0);
@@ -1122,6 +1126,118 @@
       `;
     }
 
+    // -------------------- LAPORAN KEUANGAN --------------------
+    function renderReportsView() {
+      const paidInvoices = db.invoices.filter(i => i.status === 'Lunas');
+      const unpaidInvoices = db.invoices.filter(i => i.status === 'Belum Bayar' || i.status === 'Proses');
+      const totalIncome = paidInvoices.reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const totalReceivable = unpaidInvoices.reduce((s, i) => s + calcDocTotals(i).total, 0);
+      const totalExpense = db.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const netProfit = totalIncome - totalExpense;
+
+      const expByCat = {};
+      db.expenses.forEach(ex => {
+        const cat = ex.category || 'Lainnya';
+        expByCat[cat] = (expByCat[cat] || 0) + (Number(ex.amount) || 0);
+      });
+      const expCatRows = Object.entries(expByCat).sort((a, b) => b[1] - a[1]);
+
+      const salesByCust = {};
+      paidInvoices.forEach(inv => {
+        const name = getCustomerName(inv.customerId);
+        if (!salesByCust[name]) salesByCust[name] = { count: 0, total: 0 };
+        salesByCust[name].count += 1;
+        salesByCust[name].total += calcDocTotals(inv).total;
+      });
+      const salesCustRows = Object.entries(salesByCust).sort((a, b) => b[1].total - a[1].total);
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Ringkasan Laba / Rugi & Rekap Transaksi</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Dihitung otomatis dari data Faktur Lunas dan Pengeluaran yang tersimpan.</p>
+            </div>
+            <button onclick="exportDataJSON()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 dark:bg-amberbrand-500 text-white dark:text-slate-950 flex items-center gap-1.5">
+              <i class="fa-solid fa-download"></i> Export Backup
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pendapatan (Lunas)</p>
+              <p class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">${formatRp(totalIncome)}</p>
+              <p class="text-[11px] text-slate-500 mt-1">${paidInvoices.length} faktur lunas</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Pengeluaran</p>
+              <p class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">${formatRp(totalExpense)}</p>
+              <p class="text-[11px] text-slate-500 mt-1">${db.expenses.length} transaksi</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Laba / Rugi Bersih</p>
+              <p class="text-xl font-extrabold ${netProfit < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'} mt-1">${formatRp(netProfit)}</p>
+              <p class="text-[11px] text-slate-500 mt-1">${netProfit >= 0 ? 'Surplus kas' : 'Defisit kas'}</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Piutang Berjalan</p>
+              <p class="text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">${formatRp(totalReceivable)}</p>
+              <p class="text-[11px] text-slate-500 mt-1">${unpaidInvoices.length} faktur belum lunas</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-rose-500"></i> Pengeluaran per Kategori
+              </h4>
+              ${expCatRows.length === 0 ? `
+                <p class="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">Belum ada data pengeluaran.</p>
+              ` : `
+                <div class="space-y-3">
+                  ${expCatRows.map(([cat, amt]) => {
+                    const pct = totalExpense > 0 ? Math.round((amt / totalExpense) * 100) : 0;
+                    return `
+                      <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                          <span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(cat)}</span>
+                          <span class="font-bold text-slate-900 dark:text-white">${formatRp(amt)} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div class="h-full bg-rose-500 rounded-full" style="width:${pct}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-check text-emerald-500"></i> Penjualan per Pelanggan (Lunas)
+              </h4>
+              ${salesCustRows.length === 0 ? `
+                <p class="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">Belum ada faktur berstatus Lunas.</p>
+              ` : `
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${salesCustRows.map(([name, info]) => `
+                    <div class="py-2.5 flex items-center justify-between text-xs">
+                      <div>
+                        <p class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(name)}</p>
+                        <p class="text-[11px] text-slate-500">${info.count} nota lunas</p>
+                      </div>
+                      <span class="font-bold text-emerald-600 dark:text-emerald-400">${formatRp(info.total)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     // -------------------- PENGATURAN & LOGO --------------------
     function renderSettingsView() {
       return `
@@ -1294,13 +1410,8 @@
     // =========================================================
     let draftDocItems = [];
 
-    function openInvoiceModal(id = null) {
-      openDocModal('invoice', id);
-    }
-
-    function openQuoteModal(id = null) {
-      openDocModal('quote', id);
-    }
+    function openInvoiceModal(id = null) { openDocModal('invoice', id); }
+    function openQuoteModal(id = null) { openDocModal('quote', id); }
 
     function openDocModal(type, id = null) {
       const list = type === 'quote' ? db.quotes : db.invoices;
@@ -1476,11 +1587,8 @@
     }
 
     function removeDraftItemRow(idx) {
-      if (draftDocItems.length <= 1) {
-        draftDocItems = [{ name: '', qty: 1, price: 0 }];
-      } else {
-        draftDocItems.splice(idx, 1);
-      }
+      if (draftDocItems.length <= 1) draftDocItems = [{ name: '', qty: 1, price: 0 }];
+      else draftDocItems.splice(idx, 1);
       renderDraftItems();
       recalcDocModalTotals();
     }
@@ -1762,14 +1870,12 @@
     }
 
     // =========================================================
-    // NOTA CETAK THERMAL 80MM + PDF VIEWER & SHARE
+    // NOTA CETAK THERMAL 80MM + PREVIEW TAB & SHARE PDF
     // =========================================================
     function convertLogoToThermalBW(src, callback) {
       if (thermalBwLogoCache) return callback(thermalBwLogoCache);
       const img = new Image();
-      if (!src.startsWith('data:') && !src.startsWith('blob:')) {
-        img.crossOrigin = 'anonymous';
-      }
+      if (!src.startsWith('data:') && !src.startsWith('blob:')) img.crossOrigin = 'anonymous';
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');
@@ -1786,10 +1892,7 @@
           for (let i = 0; i < d.length; i += 4) {
             const avg = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
             const val = avg > 140 ? 255 : 0;
-            d[i] = val;
-            d[i + 1] = val;
-            d[i + 2] = val;
-            d[i + 3] = 255;
+            d[i] = val; d[i + 1] = val; d[i + 2] = val; d[i + 3] = 255;
           }
           ctx.putImageData(imageData, 0, 0);
           thermalBwLogoCache = canvas.toDataURL('image/png');
@@ -1802,6 +1905,38 @@
       img.src = src;
     }
 
+    function buildThermalText(inv) {
+      const tot = calcDocTotals(inv);
+      const lines = [];
+      lines.push(db.settings.name.toUpperCase());
+      lines.push(db.settings.subName);
+      if (db.settings.address) lines.push(db.settings.address);
+      if (db.settings.phone) lines.push('WA: ' + db.settings.phone);
+      lines.push('--------------------------------');
+      lines.push(`No   : ${inv.number}`);
+      lines.push(`Tgl  : ${formatDateID(inv.date)}`);
+      lines.push(`Plgn : ${getCustomerName(inv.customerId)}`);
+      if (inv.unit) lines.push(`Unit : ${inv.unit}`);
+      if (inv.serialNumber) lines.push(`Plat/SN: ${inv.serialNumber}`);
+      if (inv.complaint) lines.push(`Keluhan: ${inv.complaint}`);
+      lines.push(`Status : ${inv.status}`);
+      lines.push('--------------------------------');
+      inv.items.forEach(it => {
+        lines.push(it.name);
+        lines.push(`${it.qty} x ${formatRp(it.price)} = ${formatRp((Number(it.qty) || 0) * (Number(it.price) || 0))}`);
+      });
+      lines.push('--------------------------------');
+      lines.push(`Subtotal : ${formatRp(tot.subtotal)}`);
+      if (tot.discount > 0) lines.push(`Diskon   : -${formatRp(tot.discount)}`);
+      if (tot.taxEnabled) lines.push(`PPN ${tot.taxRate}% : ${formatRp(tot.taxAmount)}`);
+      lines.push(`TOTAL    : ${formatRp(tot.total)}`);
+      lines.push('--------------------------------');
+      if (inv.warranty) lines.push(`Garansi: ${inv.warranty}`);
+      if (db.settings.defaultWarrantyNote) lines.push(db.settings.defaultWarrantyNote);
+      if (db.settings.footerNote) lines.push(db.settings.footerNote);
+      return lines.join('\n');
+    }
+
     function buildStandaloneNotaHtml(inv) {
       const tot = calcDocTotals(inv);
       const custName = escapeHtml(getCustomerName(inv.customerId));
@@ -1810,9 +1945,7 @@
         const qty = Number(it.qty) || 0;
         const price = Number(it.price) || 0;
         return `
-          <tr>
-            <td colspan="2" style="padding-top:4px;font-weight:700;">${escapeHtml(it.name)}</td>
-          </tr>
+          <tr><td colspan="2" style="padding-top:4px;font-weight:700;">${escapeHtml(it.name)}</td></tr>
           <tr>
             <td style="padding-bottom:3px;">${qty} x ${escapeHtml(formatRp(price))}</td>
             <td style="text-align:right;padding-bottom:3px;">${escapeHtml(formatRp(qty * price))}</td>
@@ -1880,6 +2013,72 @@
 </html>`;
     }
 
+    async function generateThermalPdfFile(inv) {
+      const sourceArea = document.getElementById('thermalPrintArea');
+      if (!sourceArea) throw new Error('Area nota tidak ditemukan');
+
+      const bwLogoSrc = await new Promise((resolve) => {
+        convertLogoToThermalBW(getActiveLogoSrc(), (dataUrl) => {
+          const imgEl = document.getElementById('thermalLogoEl');
+          if (imgEl && dataUrl) imgEl.src = dataUrl;
+          resolve(dataUrl || getActiveLogoSrc());
+        });
+      });
+
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:fixed;left:-9999px;top:0;width:302px;background:#fff;color:#000;padding:8px;z-index:-1;overflow:visible;';
+
+      const clone = sourceArea.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.cssText = 'display:block;width:286px;max-width:286px;margin:0 auto;padding:4px;background:#fff;color:#000;box-shadow:none;border-radius:0;font-family:"Courier New",Courier,monospace;font-size:11px;line-height:1.35;overflow:visible;';
+
+      const cloneImg = clone.querySelector('img');
+      if (cloneImg) {
+        cloneImg.removeAttribute('id');
+        cloneImg.classList.remove('thermal-logo-bw');
+        cloneImg.removeAttribute('onerror');
+        cloneImg.style.cssText = 'display:block;width:136px;max-width:136px;max-height:96px;height:auto;object-fit:contain;margin:0 auto 6px auto;';
+        cloneImg.src = bwLogoSrc;
+        if (!cloneImg.complete) await new Promise((res) => { cloneImg.onload = res; cloneImg.onerror = res; });
+      }
+
+      stage.appendChild(clone);
+      document.body.appendChild(stage);
+
+      try {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const rect = clone.getBoundingClientRect();
+        const contentHeightPx = Math.max(rect.height, clone.scrollHeight);
+        const pageHeightMm = Math.max(95, Math.ceil(contentHeightPx * 0.264583) + 12);
+        const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
+        const fileName = `${safeNum}-80mm.pdf`;
+
+        const opt = {
+          margin: [3, 2, 3, 2],
+          filename: fileName,
+          image: { type: 'png', quality: 1 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: Math.ceil(stage.scrollWidth),
+            windowHeight: Math.ceil(contentHeightPx + 24),
+            logging: false
+          },
+          jsPDF: { unit: 'mm', format: [80, pageHeightMm], orientation: 'portrait' }
+        };
+
+        const blob = await window.html2pdf().set(opt).from(clone).outputPdf('blob');
+        const file = new File([blob], fileName, { type: 'application/pdf' });
+        return { blob, file, fileName };
+      } finally {
+        stage.remove();
+      }
+    }
+
     async function handleInvoicePdf(invId, mode = 'view') {
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
@@ -1917,7 +2116,7 @@
           });
           showToast('Menu berbagi PDF dibuka.');
         } else {
-          showToast('Perangkat/browser ini belum mendukung share file PDF langsung.', 'info');
+          showToast('Browser ini belum mendukung share file PDF langsung.', 'info');
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -1961,9 +2160,7 @@
             <div class="thermal-dashed"></div>
             <table style="width:100%; border-collapse:collapse; font-size:10px;">
               ${inv.items.map(it => `
-                <tr>
-                  <td colspan="2" style="padding-top:3px; font-weight:bold;">${escapeHtml(it.name)}</td>
-                </tr>
+                <tr><td colspan="2" style="padding-top:3px; font-weight:bold;">${escapeHtml(it.name)}</td></tr>
                 <tr>
                   <td style="padding-bottom:2px;">${Number(it.qty) || 0} x ${formatRp(it.price)}</td>
                   <td style="text-align:right; padding-bottom:2px;">${formatRp((Number(it.qty) || 0) * (Number(it.price) || 0))}</td>
@@ -2087,10 +2284,7 @@
     }
 
     function triggerPwaInstall() {
-      if (!deferredInstallPrompt) {
-        openPwaGuideModal();
-        return;
-      }
+      if (!deferredInstallPrompt) { openPwaGuideModal(); return; }
       deferredInstallPrompt.prompt();
       deferredInstallPrompt.userChoice.finally(() => {
         deferredInstallPrompt = null;
