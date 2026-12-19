@@ -1802,157 +1802,87 @@
       img.src = src;
     }
 
-    function buildThermalText(inv) {
+    function buildStandaloneNotaHtml(inv) {
       const tot = calcDocTotals(inv);
-      const lines = [];
-      lines.push(db.settings.name.toUpperCase());
-      lines.push(db.settings.subName);
-      if (db.settings.address) lines.push(db.settings.address);
-      if (db.settings.phone) lines.push('WA: ' + db.settings.phone);
-      lines.push('--------------------------------');
-      lines.push(`No   : ${inv.number}`);
-      lines.push(`Tgl  : ${formatDateID(inv.date)}`);
-      lines.push(`Plgn : ${getCustomerName(inv.customerId)}`);
-      if (inv.unit) lines.push(`Unit : ${inv.unit}`);
-      if (inv.serialNumber) lines.push(`Plat/SN: ${inv.serialNumber}`);
-      if (inv.complaint) lines.push(`Keluhan: ${inv.complaint}`);
-      lines.push(`Status : ${inv.status}`);
-      lines.push('--------------------------------');
-      inv.items.forEach(it => {
-        lines.push(it.name);
-        lines.push(`${it.qty} x ${formatRp(it.price)} = ${formatRp((Number(it.qty) || 0) * (Number(it.price) || 0))}`);
-      });
-      lines.push('--------------------------------');
-      lines.push(`Subtotal : ${formatRp(tot.subtotal)}`);
-      if (tot.discount > 0) lines.push(`Diskon   : -${formatRp(tot.discount)}`);
-      if (tot.taxEnabled) lines.push(`PPN ${tot.taxRate}% : ${formatRp(tot.taxAmount)}`);
-      lines.push(`TOTAL    : ${formatRp(tot.total)}`);
-      lines.push('--------------------------------');
-      if (inv.warranty) lines.push(`Garansi: ${inv.warranty}`);
-      if (db.settings.defaultWarrantyNote) lines.push(db.settings.defaultWarrantyNote);
-      if (db.settings.footerNote) lines.push(db.settings.footerNote);
-      return lines.join('\n');
-    }
+      const custName = escapeHtml(getCustomerName(inv.customerId));
+      const logoSrc = escapeHtml(thermalBwLogoCache || getActiveLogoSrc());
+      const rowsHtml = (inv.items || []).map(it => {
+        const qty = Number(it.qty) || 0;
+        const price = Number(it.price) || 0;
+        return `
+          <tr>
+            <td colspan="2" style="padding-top:4px;font-weight:700;">${escapeHtml(it.name)}</td>
+          </tr>
+          <tr>
+            <td style="padding-bottom:3px;">${qty} x ${escapeHtml(formatRp(price))}</td>
+            <td style="text-align:right;padding-bottom:3px;">${escapeHtml(formatRp(qty * price))}</td>
+          </tr>
+        `;
+      }).join('');
 
-    async function generateThermalPdfFile(inv) {
-      const sourceArea = document.getElementById('thermalPrintArea');
-      if (!sourceArea) throw new Error('Area nota tidak ditemukan');
-
-      const bwLogoSrc = await new Promise((resolve) => {
-        convertLogoToThermalBW(getActiveLogoSrc(), (dataUrl) => {
-          const imgEl = document.getElementById('thermalLogoEl');
-          if (imgEl && dataUrl) imgEl.src = dataUrl;
-          resolve(dataUrl || getActiveLogoSrc());
-        });
-      });
-
-      const stage = document.createElement('div');
-      stage.style.cssText = [
-        'position:fixed',
-        'left:-9999px',
-        'top:0',
-        'width:302px',
-        'background:#ffffff',
-        'color:#000000',
-        'padding:8px',
-        'z-index:-1',
-        'overflow:visible'
-      ].join(';');
-
-      const clone = sourceArea.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.style.cssText = [
-        'display:block',
-        'width:286px',
-        'max-width:286px',
-        'margin:0 auto',
-        'padding:4px',
-        'background:#ffffff',
-        'color:#000000',
-        'box-shadow:none',
-        'border-radius:0',
-        'font-family:"Courier New",Courier,monospace',
-        'font-size:11px',
-        'line-height:1.35',
-        'overflow:visible'
-      ].join(';');
-
-      const cloneImg = clone.querySelector('img');
-      if (cloneImg) {
-        cloneImg.removeAttribute('id');
-        cloneImg.classList.remove('thermal-logo-bw');
-        cloneImg.removeAttribute('onerror');
-        cloneImg.style.cssText = [
-          'display:block',
-          'width:136px',
-          'max-width:136px',
-          'max-height:96px',
-          'height:auto',
-          'object-fit:contain',
-          'margin:0 auto 6px auto'
-        ].join(';');
-        cloneImg.src = bwLogoSrc;
-
-        if (!cloneImg.complete) {
-          await new Promise((res) => {
-            cloneImg.onload = res;
-            cloneImg.onerror = res;
-          });
-        }
-      }
-
-      stage.appendChild(clone);
-      document.body.appendChild(stage);
-
-      try {
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-        const rect = clone.getBoundingClientRect();
-        const contentHeightPx = Math.max(rect.height, clone.scrollHeight);
-        const pageHeightMm = Math.max(95, Math.ceil(contentHeightPx * 0.264583) + 12);
-
-        const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
-        const fileName = `${safeNum}-80mm.pdf`;
-
-        const opt = {
-          margin: [3, 2, 3, 2],
-          filename: fileName,
-          image: { type: 'png', quality: 1 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: '#ffffff',
-            scrollX: 0,
-            scrollY: 0,
-            windowWidth: Math.ceil(stage.scrollWidth),
-            windowHeight: Math.ceil(contentHeightPx + 24),
-            logging: false
-          },
-          jsPDF: {
-            unit: 'mm',
-            format: [80, pageHeightMm],
-            orientation: 'portrait'
-          }
-        };
-
-        const blob = await window.html2pdf().set(opt).from(clone).outputPdf('blob');
-        const file = new File([blob], fileName, { type: 'application/pdf' });
-        return { blob, file, fileName };
-      } finally {
-        stage.remove();
-      }
+      return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota ${escapeHtml(inv.number)}</title>
+  <style>
+    body { margin:0; padding:16px; background:#e2e8f0; font-family:"Courier New",Courier,monospace; color:#000; }
+    .toolbar { max-width:80mm; margin:0 auto 12px; display:flex; gap:8px; justify-content:space-between; }
+    .toolbar button { flex:1; padding:10px 12px; border:0; border-radius:8px; font-weight:700; cursor:pointer; background:#0f172a; color:#fff; }
+    .paper { width:80mm; margin:0 auto; background:#fff; padding:4mm 3mm; font-size:11px; line-height:1.35; box-shadow:0 8px 24px rgba(0,0,0,.15); }
+    .dash { border-top:1px dashed #000; margin:6px 0; }
+    table { width:100%; border-collapse:collapse; font-size:10px; }
+    @media print { body { background:#fff; padding:0; } .toolbar { display:none; } .paper { box-shadow:none; width:76mm; padding:1mm 2mm; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">Cetak / Simpan PDF</button>
+    <button onclick="window.close()" style="background:#475569;">Tutup</button>
+  </div>
+  <div class="paper">
+    <div style="text-align:center;margin-bottom:6px;">
+      <img src="${logoSrc}" alt="Logo" style="width:36mm;max-height:26mm;object-fit:contain;display:block;margin:0 auto 4px;" />
+      <div style="font-weight:700;font-size:12px;">${escapeHtml(db.settings.name)}</div>
+      <div style="font-size:10px;font-weight:700;">${escapeHtml(db.settings.subName)}</div>
+      ${db.settings.address ? `<div style="font-size:9px;">${escapeHtml(db.settings.address)}</div>` : ''}
+      ${db.settings.phone ? `<div style="font-size:9px;">Telp/WA: ${escapeHtml(db.settings.phone)}</div>` : ''}
+    </div>
+    <div class="dash"></div>
+    <div style="font-size:10px;">
+      <div><strong>No. Nota</strong>: ${escapeHtml(inv.number)}</div>
+      <div><strong>Tanggal</strong>: ${escapeHtml(formatDateID(inv.date))}</div>
+      <div><strong>Pelanggan</strong>: ${custName}</div>
+      ${inv.unit ? `<div><strong>Unit</strong>: ${escapeHtml(inv.unit)}</div>` : ''}
+      ${inv.serialNumber ? `<div><strong>Plat/SN</strong>: ${escapeHtml(inv.serialNumber)}</div>` : ''}
+      ${inv.complaint ? `<div><strong>Keluhan</strong>: ${escapeHtml(inv.complaint)}</div>` : ''}
+      <div><strong>Status</strong>: ${escapeHtml(inv.status)}</div>
+    </div>
+    <div class="dash"></div>
+    <table>${rowsHtml}</table>
+    <div class="dash"></div>
+    <table>
+      <tr><td>Subtotal</td><td style="text-align:right;">${escapeHtml(formatRp(tot.subtotal))}</td></tr>
+      ${tot.discount > 0 ? `<tr><td>Diskon</td><td style="text-align:right;">-${escapeHtml(formatRp(tot.discount))}</td></tr>` : ''}
+      ${tot.taxEnabled ? `<tr><td>PPN (${tot.taxRate}%)</td><td style="text-align:right;">${escapeHtml(formatRp(tot.taxAmount))}</td></tr>` : ''}
+      <tr style="font-size:12px;font-weight:700;"><td style="padding-top:4px;">TOTAL</td><td style="text-align:right;padding-top:4px;">${escapeHtml(formatRp(tot.total))}</td></tr>
+    </table>
+    <div class="dash"></div>
+    <div style="text-align:center;font-size:9px;">
+      ${inv.warranty ? `<div style="font-weight:700;">Garansi: ${escapeHtml(inv.warranty)}</div>` : ''}
+      ${db.settings.defaultWarrantyNote ? `<div>${escapeHtml(db.settings.defaultWarrantyNote)}</div>` : ''}
+      ${inv.notes ? `<div>Ket: ${escapeHtml(inv.notes)}</div>` : ''}
+      <div style="margin-top:6px;font-weight:700;">${escapeHtml(db.settings.footerNote)}</div>
+    </div>
+  </div>
+</body>
+</html>`;
     }
 
     async function handleInvoicePdf(invId, mode = 'view') {
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
-
-      if (typeof window.html2pdf !== 'function') {
-        showToast('Library PDF belum termuat, membuka dialog cetak/simpan PDF.', 'info');
-        window.print();
-        return;
-      }
 
       const viewBtn = document.getElementById('btnViewPdf');
       const shareBtn = document.getElementById('btnSharePdf');
@@ -1960,34 +1890,38 @@
       if (shareBtn) shareBtn.disabled = true;
 
       try {
-        const { blob, file, fileName } = await generateThermalPdfFile(inv);
+        if (mode === 'view') {
+          const win = window.open('', '_blank', 'noopener');
+          if (!win) {
+            showToast('Pop-up diblokir browser. Izinkan pop-up atau pakai Cetak Nota 80mm.', 'info');
+            return;
+          }
+          win.document.open();
+          win.document.write(buildStandaloneNotaHtml(inv));
+          win.document.close();
+          showToast('Tab pratinjau nota dibuka (tanpa download otomatis).', 'info');
+          return;
+        }
 
-        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
+        if (typeof window.html2pdf !== 'function') {
+          showToast('Generator PDF belum siap. Gunakan Cetak Nota 80mm.', 'info');
+          return;
+        }
+
+        const { file, fileName } = await generateThermalPdfFile(inv);
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             title: fileName,
             text: `Nota ${inv.number} - ${db.settings.name}`,
             files: [file]
           });
-          showToast('Pilih aplikasi PDF viewer pada menu berbagi.');
-          return;
+          showToast('Menu berbagi PDF dibuka.');
+        } else {
+          showToast('Perangkat/browser ini belum mendukung share file PDF langsung.', 'info');
         }
-
-        const url = URL.createObjectURL(blob);
-        const win = window.open(url, '_blank', 'noopener');
-        if (!win) {
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName;
-          a.rel = 'noopener';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showToast('PDF diunduh. Buka dari notifikasi atau folder Download.');
-        }
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-        showToast('Gagal membuat PDF. Coba tombol Cetak Nota 80mm.', 'error');
+        showToast('Aksi PDF dibatalkan atau gagal. Coba Cetak Nota 80mm.', 'error');
       } finally {
         if (viewBtn) viewBtn.disabled = false;
         if (shareBtn) shareBtn.disabled = false;
