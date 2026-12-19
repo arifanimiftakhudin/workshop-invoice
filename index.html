@@ -44,9 +44,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Chart.js -->
+  <!-- Chart.js & HTML2PDF -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <!-- HTML2PDF untuk pratinjau & pembukaan di PDF Viewer -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <style>
@@ -268,7 +267,6 @@
     const THEME_KEY = 'nwproject_theme_v2';
     const DEFAULT_LOGO_PATH = 'logo1.png';
 
-    // Data SVG Fallback ringan jika file gambar belum tersalin ke folder host
     const FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
         <rect width="200" height="200" rx="28" fill="#000000"/>
@@ -289,7 +287,7 @@
         address: '',
         defaultWarrantyNote: 'Garansi berlaku sesuai masa yang tertera & segel tidak rusak.',
         footerNote: 'Terima kasih atas kepercayaan Anda!',
-        logoDataUrl: '' // Kosong berarti pakai DEFAULT_LOGO_PATH
+        logoDataUrl: ''
       },
       customers: [],
       items: [],
@@ -297,6 +295,11 @@
       quotes: [],
       expenses: []
     };
+
+    function cloneObj(obj) {
+      if (typeof structuredClone === 'function') return structuredClone(obj);
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     let db = loadData();
     let currentView = 'dashboard';
@@ -309,7 +312,7 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
+        if (!raw) return cloneObj(defaultData);
         const parsed = JSON.parse(raw);
         return {
           settings: { ...defaultData.settings, ...(parsed.settings || {}) },
@@ -320,7 +323,7 @@
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
         };
       } catch (e) {
-        return structuredClone(defaultData);
+        return cloneObj(defaultData);
       }
     }
 
@@ -338,7 +341,7 @@
     }
 
     function handleLogoFallback(imgEl) {
-      if (imgEl.dataset.fallbackApplied === '1') return;
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
       imgEl.dataset.fallbackApplied = '1';
       imgEl.src = FALLBACK_LOGO_SVG;
     }
@@ -443,7 +446,7 @@
 
     function generateDocNumber(type) {
       const prefix = type === 'quote' ? 'PNW' : 'INV';
-      const datePart = todayISO().replace(/-/g, '').slice(2); // YYMMDD
+      const datePart = todayISO().replace(/-/g, '').slice(2);
       const list = type === 'quote' ? db.quotes : db.invoices;
       const seq = String(list.length + 1).padStart(3, '0');
       return `${prefix}-${datePart}-${seq}`;
@@ -600,7 +603,6 @@
 
       return `
         <div class="space-y-5">
-          <!-- Welcome Banner -->
           <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-slate-800 to-navy-900 text-white p-5 sm:p-6 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amberbrand-400">
@@ -619,7 +621,6 @@
             </div>
           </div>
 
-          <!-- KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
               <div class="flex items-center justify-between mb-2">
@@ -658,7 +659,6 @@
             </div>
           </div>
 
-          <!-- Chart + Recent Invoices -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col">
               <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Ringkasan Arus Kas</h4>
@@ -745,11 +745,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => formatRp(ctx.raw)
-              }
-            }
+            tooltip: { callbacks: { label: (ctx) => formatRp(ctx.raw) } }
           },
           scales: {
             x: {
@@ -1130,7 +1126,6 @@
     function renderSettingsView() {
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Form Identitas Bisnis -->
           <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
             <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <i class="fa-solid fa-store text-amberbrand-500"></i> Identitas Workshop & Nota
@@ -1166,7 +1161,6 @@
             </button>
           </div>
 
-          <!-- Kolom Kanan: Logo & Backup / Reset -->
           <div class="space-y-5">
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
               <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1255,7 +1249,7 @@
       a.href = url;
       a.download = `backup-nwproject-workshop-${todayISO()}.json`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('File backup JSON berhasil diunduh.');
     }
 
@@ -1287,7 +1281,7 @@
     function resetAllData() {
       confirmAction('Kosongkan seluruh faktur, penawaran, pelanggan, katalog, dan pengeluaran ke kondisi awal 100% kosong?', () => {
         const currentLogo = db.settings.logoDataUrl;
-        db = structuredClone(defaultData);
+        db = cloneObj(defaultData);
         db.settings.logoDataUrl = currentLogo;
         saveData();
         renderCurrentView();
@@ -1311,7 +1305,7 @@
     function openDocModal(type, id = null) {
       const list = type === 'quote' ? db.quotes : db.invoices;
       const existing = id ? list.find(x => x.id === id) : null;
-      const doc = existing ? structuredClone(existing) : {
+      const doc = existing ? cloneObj(existing) : {
         id: '',
         number: generateDocNumber(type),
         date: todayISO(),
@@ -1322,7 +1316,7 @@
         complaint: '',
         warranty: '',
         discount: 0,
-        taxEnabled: false, // PPN MANUAL DEFAULT NONAKTIF
+        taxEnabled: false,
         taxRate: 11,
         notes: '',
         items: [{ name: '', qty: 1, price: 0 }]
@@ -1370,7 +1364,6 @@
             </div>
           </div>
 
-          <!-- Field Khusus Bengkel & Service Elektronik Ringan -->
           <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-slate-800/70 border border-amber-200/70 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-700 dark:text-amberbrand-400 mb-1">Jenis Unit / Perangkat</label>
@@ -1386,7 +1379,6 @@
             </div>
           </div>
 
-          <!-- Item Rincian -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label class="text-xs font-bold text-slate-800 dark:text-white">Rincian Jasa / Sparepart</label>
@@ -1403,7 +1395,6 @@
             <div id="draftItemsContainer" class="space-y-2"></div>
           </div>
 
-          <!-- Diskon & PPN Manual -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
             <div class="space-y-3">
               <div>
@@ -1571,7 +1562,7 @@
       const qt = db.quotes.find(x => x.id === qtId);
       if (!qt) return;
       const newInv = {
-        ...structuredClone(qt),
+        ...cloneObj(qt),
         id: genId('inv'),
         number: generateDocNumber('invoice'),
         date: todayISO(),
@@ -1771,12 +1762,14 @@
     }
 
     // =========================================================
-    // NOTA CETAK THERMAL 80MM + LOGO HITAM PUTIH CANVAS THRESHOLD
+    // NOTA CETAK THERMAL 80MM + PDF VIEWER & SHARE
     // =========================================================
     function convertLogoToThermalBW(src, callback) {
       if (thermalBwLogoCache) return callback(thermalBwLogoCache);
       const img = new Image();
-      img.crossOrigin = 'anonymous';
+      if (!src.startsWith('data:') && !src.startsWith('blob:')) {
+        img.crossOrigin = 'anonymous';
+      }
       img.onload = () => {
         try {
           const canvas = document.createElement('canvas');
@@ -1792,7 +1785,7 @@
           const d = imageData.data;
           for (let i = 0; i < d.length; i += 4) {
             const avg = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-            const val = avg > 140 ? 255 : 0; // High-contrast threshold
+            const val = avg > 140 ? 255 : 0;
             d[i] = val;
             d[i + 1] = val;
             d[i + 2] = val;
@@ -1840,146 +1833,167 @@
       if (db.settings.footerNote) lines.push(db.settings.footerNote);
       return lines.join('\n');
     }
-async function generateThermalPdfFile(inv) {
-      const area = document.getElementById('thermalPrintArea');
-      if (!area) throw new Error('Area nota tidak ditemukan');
 
-      await new Promise((resolve) => {
-        convertLogoToThermalBW(getActiveLogoSrc(), (bwDataUrl) => {
+    async function generateThermalPdfFile(inv) {
+      const sourceArea = document.getElementById('thermalPrintArea');
+      if (!sourceArea) throw new Error('Area nota tidak ditemukan');
+
+      const bwLogoSrc = await new Promise((resolve) => {
+        convertLogoToThermalBW(getActiveLogoSrc(), (dataUrl) => {
           const imgEl = document.getElementById('thermalLogoEl');
-          if (imgEl && bwDataUrl) imgEl.src = bwDataUrl;
-          requestAnimationFrame(() => requestAnimationFrame(resolve));
+          if (imgEl && dataUrl) imgEl.src = dataUrl;
+          resolve(dataUrl || getActiveLogoSrc());
         });
       });
 
-      const heightMm = Math.max(90, Math.ceil(area.scrollHeight * 0.264583) + 10);
-      const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
-      const fileName = `${safeNum}-80mm.pdf`;
+      const stage = document.createElement('div');
+      stage.style.cssText = [
+        'position:fixed',
+        'left:-9999px',
+        'top:0',
+        'width:302px',
+        'background:#ffffff',
+        'color:#000000',
+        'padding:8px',
+        'z-index:-1',
+        'overflow:visible'
+      ].join(';');
 
-      const opt = {
-        margin: [2, 2, 2, 2],
-        filename: fileName,
-        image: { type: 'png', quality: 1 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false },
-        jsPDF: { unit: 'mm', format: [80, heightMm], orientation: 'portrait' }
-      };
+      const clone = sourceArea.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.cssText = [
+        'display:block',
+        'width:286px',
+        'max-width:286px',
+        'margin:0 auto',
+        'padding:4px',
+        'background:#ffffff',
+        'color:#000000',
+        'box-shadow:none',
+        'border-radius:0',
+        'font-family:"Courier New",Courier,monospace',
+        'font-size:11px',
+        'line-height:1.35',
+        'overflow:visible'
+      ].join(';');
 
-      const blob = await window.html2pdf().set(opt).from(area).outputPdf('blob');
-      const file = new File([blob], fileName, { type: 'application/pdf' });
-      return { blob, file, fileName };
-    }
+      const cloneImg = clone.querySelector('img');
+      if (cloneImg) {
+        cloneImg.removeAttribute('id');
+        cloneImg.classList.remove('thermal-logo-bw');
+        cloneImg.removeAttribute('onerror');
+        cloneImg.style.cssText = [
+          'display:block',
+          'width:136px',
+          'max-width:136px',
+          'max-height:96px',
+          'height:auto',
+          'object-fit:contain',
+          'margin:0 auto 6px auto'
+        ].join(';');
+        cloneImg.src = bwLogoSrc;
 
-    async function generateThermalPdfFile(inv) {
-  const sourceArea = document.getElementById('thermalPrintArea');
-  if (!sourceArea) throw new Error('Area nota tidak ditemukan');
-
-  // Pastikan logo BW siap sebelum di-clone
-  const bwLogoSrc = await new Promise((resolve) => {
-    convertLogoToThermalBW(getActiveLogoSrc(), (dataUrl) => {
-      const imgEl = document.getElementById('thermalLogoEl');
-      if (imgEl && dataUrl) imgEl.src = dataUrl;
-      resolve(dataUrl || getActiveLogoSrc());
-    });
-  });
-
-  // Buat wadah offscreen bebas scroll/clipping modal (80mm ≈ 302px @ 96dpi)
-  const stage = document.createElement('div');
-  stage.style.cssText = [
-    'position:fixed',
-    'left:-9999px',
-    'top:0',
-    'width:302px',
-    'background:#ffffff',
-    'color:#000000',
-    'padding:8px',
-    'z-index:-1',
-    'overflow:visible'
-  ].join(';');
-
-  const clone = sourceArea.cloneNode(true);
-  clone.removeAttribute('id');
-  clone.style.cssText = [
-    'display:block',
-    'width:286px',
-    'max-width:286px',
-    'margin:0 auto',
-    'padding:4px',
-    'background:#ffffff',
-    'color:#000000',
-    'box-shadow:none',
-    'border-radius:0',
-    'font-family:"Courier New",Courier,monospace',
-    'font-size:11px',
-    'line-height:1.35',
-    'overflow:visible'
-  ].join(';');
-
-  const cloneImg = clone.querySelector('img');
-  if (cloneImg) {
-    cloneImg.removeAttribute('id');
-    cloneImg.classList.remove('thermal-logo-bw');
-    cloneImg.removeAttribute('onerror');
-    cloneImg.style.cssText = [
-      'display:block',
-      'width:136px',
-      'max-width:136px',
-      'max-height:96px',
-      'height:auto',
-      'object-fit:contain',
-      'margin:0 auto 6px auto'
-    ].join(';');
-    cloneImg.src = bwLogoSrc;
-
-    if (!cloneImg.complete) {
-      await new Promise((res) => {
-        cloneImg.onload = res;
-        cloneImg.onerror = res;
-      });
-    }
-  }
-
-  stage.appendChild(clone);
-  document.body.appendChild(stage);
-
-  try {
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    const rect = clone.getBoundingClientRect();
-    const contentHeightPx = Math.max(rect.height, clone.scrollHeight);
-    const pageHeightMm = Math.max(95, Math.ceil(contentHeightPx * 0.264583) + 12);
-
-    const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
-    const fileName = `${safeNum}-80mm.pdf`;
-
-    const opt = {
-      margin: [3, 2, 3, 2],
-      filename: fileName,
-      image: { type: 'png', quality: 1 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#ffffff',
-        scrollX: 0,
-        scrollY: 0,
-        windowWidth: Math.ceil(stage.scrollWidth),
-        windowHeight: Math.ceil(contentHeightPx + 24),
-        logging: false
-      },
-      jsPDF: {
-        unit: 'mm',
-        format: [80, pageHeightMm],
-        orientation: 'portrait'
+        if (!cloneImg.complete) {
+          await new Promise((res) => {
+            cloneImg.onload = res;
+            cloneImg.onerror = res;
+          });
+        }
       }
-    };
 
-    const blob = await window.html2pdf().set(opt).from(clone).outputPdf('blob');
-    const file = new File([blob], fileName, { type: 'application/pdf' });
-    return { blob, file, fileName };
-  } finally {
-    stage.remove();
-  }
-}
+      stage.appendChild(clone);
+      document.body.appendChild(stage);
+
+      try {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const rect = clone.getBoundingClientRect();
+        const contentHeightPx = Math.max(rect.height, clone.scrollHeight);
+        const pageHeightMm = Math.max(95, Math.ceil(contentHeightPx * 0.264583) + 12);
+
+        const safeNum = (inv.number || 'NOTA').replace(/[^a-z0-9_-]+/gi, '_');
+        const fileName = `${safeNum}-80mm.pdf`;
+
+        const opt = {
+          margin: [3, 2, 3, 2],
+          filename: fileName,
+          image: { type: 'png', quality: 1 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: Math.ceil(stage.scrollWidth),
+            windowHeight: Math.ceil(contentHeightPx + 24),
+            logging: false
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: [80, pageHeightMm],
+            orientation: 'portrait'
+          }
+        };
+
+        const blob = await window.html2pdf().set(opt).from(clone).outputPdf('blob');
+        const file = new File([blob], fileName, { type: 'application/pdf' });
+        return { blob, file, fileName };
+      } finally {
+        stage.remove();
+      }
+    }
+
+    async function handleInvoicePdf(invId, mode = 'view') {
+      const inv = db.invoices.find(x => x.id === invId);
+      if (!inv) return;
+
+      if (typeof window.html2pdf !== 'function') {
+        showToast('Library PDF belum termuat, membuka dialog cetak/simpan PDF.', 'info');
+        window.print();
+        return;
+      }
+
+      const viewBtn = document.getElementById('btnViewPdf');
+      const shareBtn = document.getElementById('btnSharePdf');
+      if (viewBtn) viewBtn.disabled = true;
+      if (shareBtn) shareBtn.disabled = true;
+
+      try {
+        const { blob, file, fileName } = await generateThermalPdfFile(inv);
+
+        if (mode === 'share' && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: fileName,
+            text: `Nota ${inv.number} - ${db.settings.name}`,
+            files: [file]
+          });
+          showToast('Pilih aplikasi PDF viewer pada menu berbagi.');
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, '_blank', 'noopener');
+        if (!win) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('PDF diunduh. Buka dari notifikasi atau folder Download.');
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('Gagal membuat PDF. Coba tombol Cetak Nota 80mm.', 'error');
+      } finally {
+        if (viewBtn) viewBtn.disabled = false;
+        if (shareBtn) shareBtn.disabled = false;
+      }
+    }
+
     function previewThermal(invId) {
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
@@ -2071,6 +2085,16 @@ async function generateThermalPdfFile(inv) {
       const inv = db.invoices.find(x => x.id === invId);
       if (!inv) return;
       const text = buildThermalText(inv);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Teks struk disalin. Siap ditempel ke WhatsApp!'))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
