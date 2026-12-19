@@ -75,7 +75,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <h1 id="sidebarBizName" class="text-xs font-extrabold leading-tight text-amberbrand-400 line-clamp-2">WORKSHOP SARANA PELAYANAN PEMENUHAN GENGSI</h1>
-        <p id="sidebarBizSub" class="text-[11px] text-slate-400 font-medium truncate">by NWProject &bull; v3</p>
+        <p id="sidebarBizSub" class="text-[11px] text-slate-400 font-medium truncate">by NWProject • v3</p>
       </div>
       <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -85,10 +85,10 @@
       <button data-nav="invoices" onclick="navigate('invoices')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i><span>Faktur / Nota</span></button>
       <button data-nav="quotes" onclick="navigate('quotes')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-file-signature w-5 text-center"></i><span>Penawaran</span></button>
       <button data-nav="customers" onclick="navigate('customers')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-users w-5 text-center"></i><span>Pelanggan</span></button>
-      <button data-nav="items" onclick="navigate('items')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i><span>Katalog Jasa &amp; Part</span></button>
+      <button data-nav="items" onclick="navigate('items')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i><span>Katalog Jasa & Part</span></button>
       <button data-nav="expenses" onclick="navigate('expenses')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-receipt w-5 text-center"></i><span>Pengeluaran</span></button>
       <button data-nav="reports" onclick="navigate('reports')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-chart-line w-5 text-center"></i><span>Laporan</span></button>
-      <button data-nav="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-gear w-5 text-center"></i><span>Pengaturan &amp; Logo</span></button>
+      <button data-nav="settings" onclick="navigate('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium"><i class="fa-solid fa-gear w-5 text-center"></i><span>Pengaturan & Logo</span></button>
     </nav>
 
     <div class="p-3 border-t border-slate-800 space-y-2">
@@ -402,9 +402,9 @@
         <div class="space-y-5">
           <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-slate-800 to-navy-900 text-white p-5 sm:p-6 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amberbrand-400"><i class="fa-solid fa-bolt"></i> v3 &bull; Auto-Sync Katalog Aktif</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amberbrand-400"><i class="fa-solid fa-bolt"></i> v3 • Auto-Sync Katalog Aktif</span>
               <h3 class="text-lg sm:text-xl font-extrabold">${escapeHtml(db.settings.name)}</h3>
-              <p class="text-xs sm:text-sm text-slate-300">${escapeHtml(db.settings.subName)} &mdash; Bengkel &amp; Service Elektronik Ringan</p>
+              <p class="text-xs sm:text-sm text-slate-300">${escapeHtml(db.settings.subName)} — Bengkel & Service Elektronik Ringan</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               <button onclick="openInvoiceModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950"><i class="fa-solid fa-plus mr-1"></i> Buat Faktur</button>
@@ -476,7 +476,7 @@
     }
 
     function renderQuotesView() {
-      return `<div class="space-y-4"><div class="flex justify-between"><p class="text-xs text-slate-500">Estimasi &amp; konversi ke faktur.</p><button onclick="openQuoteModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Penawaran</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">${db.quotes.length === 0 ? '<p class="text-center text-xs text-slate-500 py-6">Belum ada penawaran.</p>' : db.quotes.map(qt => `<div class="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800"><div><strong>${escapeHtml(qt.number)}</strong> &bull; ${escapeHtml(getCustomerName(qt.customerId))}</div><div class="space-x-2"><span class="font-bold">${formatRp(calcDocTotals(qt).total)}</span>${qt.status !== 'Terkonversi' ? `<button onclick="convertQuoteToInvoice('${qt.id}')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">Jadi Faktur</button>` : ''}<button onclick="openQuoteModal('${qt.id}')" class="text-slate-500 text-xs"><i class="fa-solid fa-pen"></i></button><button onclick="deleteQuote('${qt.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')}</div></div>`;
+      return `<div class="space-y-4"><div class="flex justify-between"><p class="text-xs text-slate-500">Estimasi & konversi ke faktur.</p><button onclick="openQuoteModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Penawaran</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">${db.quotes.length === 0 ? '<p class="text-center text-xs text-slate-500 py-6">Belum ada penawaran.</p>' : db.quotes.map(qt => `<div class="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800"><div><strong>${escapeHtml(qt.number)}</strong> • ${escapeHtml(getCustomerName(qt.customerId))}</div><div class="space-x-2"><span class="font-bold">${formatRp(calcDocTotals(qt).total)}</span>${qt.status !== 'Terkonversi' ? `<button onclick="convertQuoteToInvoice('${qt.id}')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">Jadi Faktur</button>` : ''}<button onclick="openQuoteModal('${qt.id}')" class="text-slate-500 text-xs"><i class="fa-solid fa-pen"></i></button><button onclick="deleteQuote('${qt.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')}</div></div>`;
     }
 
     function renderCustomersView() {
@@ -484,7 +484,7 @@
     }
 
     function renderItemsView() {
-      return `<div class="space-y-4"><div class="flex justify-between items-center gap-3"><p class="text-xs text-slate-500">Katalog jasa &amp; part (otomatis terisi saat membuat faktur).</p><button onclick="openItemModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Item</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"><div class="overflow-x-auto w-full"><table class="w-full text-sm min-w-[600px]"><thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] uppercase"><tr><th class="text-left px-5 py-3">Nama Item</th><th class="text-left px-5 py-3">Kategori</th><th class="text-left px-5 py-3">Satuan</th><th class="text-right px-5 py-3">Harga</th><th class="text-right px-5 py-3">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800">${db.items.length === 0 ? `<tr><td colspan="5" class="px-6 py-10 text-center text-xs text-slate-500">Katalog kosong.</td></tr>` : db.items.map(it => `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3 font-semibold">${escapeHtml(it.name)}</td><td class="px-5 py-3 text-xs">${escapeHtml(it.category || 'Umum')}</td><td class="px-5 py-3 text-xs text-slate-500">${escapeHtml(it.unit || 'pcs')}</td><td class="px-5 py-3 text-right font-bold">${formatRp(it.price)}</td><td class="px-5 py-3 text-right space-x-1"><button onclick="openItemModal('${it.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"><i class="fa-solid fa-pen"></i></button><button onclick="deleteItem('${it.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div></div>`;
+      return `<div class="space-y-4"><div class="flex justify-between items-center gap-3"><p class="text-xs text-slate-500">Katalog jasa & part (otomatis terisi saat membuat faktur).</p><button onclick="openItemModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">+ Item</button></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"><div class="overflow-x-auto w-full"><table class="w-full text-sm min-w-[600px]"><thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 text-[11px] uppercase"><tr><th class="text-left px-5 py-3">Nama Item</th><th class="text-left px-5 py-3">Kategori</th><th class="text-left px-5 py-3">Satuan</th><th class="text-right px-5 py-3">Harga</th><th class="text-right px-5 py-3">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800">${db.items.length === 0 ? `<tr><td colspan="5" class="px-6 py-10 text-center text-xs text-slate-500">Katalog kosong.</td></tr>` : db.items.map(it => `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="px-5 py-3 font-semibold">${escapeHtml(it.name)}</td><td class="px-5 py-3 text-xs">${escapeHtml(it.category || 'Umum')}</td><td class="px-5 py-3 text-xs text-slate-500">${escapeHtml(it.unit || 'pcs')}</td><td class="px-5 py-3 text-right font-bold">${formatRp(it.price)}</td><td class="px-5 py-3 text-right space-x-1"><button onclick="openItemModal('${it.id}')" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700"><i class="fa-solid fa-pen"></i></button><button onclick="deleteItem('${it.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div></div>`;
     }
 
     function renderExpensesView() {
@@ -502,7 +502,7 @@
       return `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
-            <h3 class="text-base font-bold flex items-center gap-2"><i class="fa-solid fa-store text-amberbrand-500"></i> Identitas Workshop, Katalog &amp; Nota</h3>
+            <h3 class="text-base font-bold flex items-center gap-2"><i class="fa-solid fa-store text-amberbrand-500"></i> Identitas Workshop, Katalog & Nota</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">Nama Usaha</label><input id="setBizName" type="text" value="${escapeHtml(db.settings.name)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
               <div><label class="block text-xs font-semibold mb-1">Sub-nama / Brand</label><input id="setBizSub" type="text" value="${escapeHtml(db.settings.subName)}" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" /></div>
@@ -603,6 +603,9 @@
       });
     }
 
+    // =========================================================
+    // FORM MODAL: KATALOG PICKER + MANUAL + AUTO-SYNC ZOHO STYLE
+    // =========================================================
     let draftDocItems = [];
     let draftDocType = 'invoice';
     let draftDocEditId = '';
@@ -640,7 +643,7 @@
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
           <div>
             <h3 class="text-base font-bold">${existing ? 'Edit' : 'Buat'} ${type === 'quote' ? 'Penawaran' : 'Faktur'}</h3>
-            <p class="text-[11px] text-slate-500">Pilih dari katalog atau ketik manual &mdash; item baru otomatis masuk katalog (Zoho style).</p>
+            <p class="text-[11px] text-slate-500">Pilih dari katalog atau ketik manual — item baru otomatis masuk katalog (Zoho style).</p>
           </div>
           <button onclick="closeModal()" class="p-2 text-slate-400"><i class="fa-solid fa-xmark"></i></button>
         </div>
@@ -703,6 +706,14 @@
         <div class="px-5 py-3.5 border-t flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Batal</button><button onclick="saveDoc('${type}', '${existing ? existing.id : ''}')" class="px-5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Simpan</button></div>
       `, 'max-w-3xl');
       renderDraftItems(); recalcDocModalTotals();
+    }
+
+    function refreshQuickCatalogDropdown() {
+      const sel = document.getElementById('quickCatalogSelect');
+      if (!sel) return;
+      sel.innerHTML = `<option value="">+ Ambil dari Katalog (${db.items.length})</option>` +
+        db.items.map(it => `<option value="${it.id}">${escapeHtml(it.name)} (${formatRp(it.price)})</option>`).join('');
+      syncCatalogDatalist();
     }
 
     function renderDraftItems() {
@@ -863,6 +874,7 @@
       showToast(addedToCatalog > 0 ? `Faktur disimpan (+${addedToCatalog} item masuk Katalog).` : 'Tersimpan.');
     }
 
+    // Quick add catalog modal while inside Faktur/Penawaran
     function openQuickAddCatalogModal() {
       const snapshotDoc = {
         type: draftDocType,
@@ -892,7 +904,7 @@
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button onclick="restoreDocModalFromSnapshot()" class="px-4 py-2 rounded-xl text-xs bg-slate-200 dark:bg-slate-800">Batal</button>
-            <button onclick="submitQuickCatalogAndReturn()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">Simpan &amp; Pakai</button>
+            <button onclick="submitQuickCatalogAndReturn()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">Simpan & Pakai</button>
           </div>
         </div>
       `, 'max-w-md');
@@ -984,6 +996,9 @@
     }
     function deleteExpense(id) { confirmAction('Hapus pengeluaran ini?', () => { db.expenses = db.expenses.filter(x => x.id !== id); saveData(); renderCurrentView(); }); }
 
+    // =========================================================
+    // PDF MURNI (%PDF-1.4) + CANVAS 2D (ANTI ERROR & CENTER)
+    // =========================================================
     function getSelectedPaperSize() { return document.getElementById('pdfPaperSelect')?.value || db.settings.paperSize || 'auto'; }
     function onPaperSizeChange(val) {
       db.settings.paperSize = val; saveData();
@@ -1114,36 +1129,18 @@
       const enc = new TextEncoder(), chunks = [], offsets = [0]; let len = 0;
       const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); len += b.length; };
       const pushBytes = (b) => { chunks.push(b); len += b.length; };
-      const addObj = (num, hdr, body, ftr = '') => { offsets[num] = len; pushStr(`${num} 0 obj
-${hdr}`); if (body) pushBytes(body); if (ftr) pushStr(ftr); pushStr('
-endobj
-'); };
-      pushStr('%PDF-1.4
-');
+      const addObj = (num, hdr, body, ftr = '') => { offsets[num] = len; pushStr(`${num} 0 obj\n${hdr}`); if (body) pushBytes(body); if (ftr) pushStr(ftr); pushStr('\nendobj\n'); };
+      pushStr('%PDF-1.4\n');
       addObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
       addObj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
       addObj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWpt.toFixed(2)} ${pageHpt.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
-      addObj(4, `<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>
-stream
-`, jpegBytes, '
-endstream');
+      addObj(4, `<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`, jpegBytes, '\nendstream');
       const content = `q ${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${xPt.toFixed(2)} ${yPt.toFixed(2)} cm /Im0 Do Q`;
-      addObj(5, `<< /Length ${enc.encode(content).length} >>
-stream
-${content}
-endstream`);
+      addObj(5, `<< /Length ${enc.encode(content).length} >>\nstream\n${content}\nendstream`);
       const xref = len;
-      pushStr('xref
-0 6
-0000000000 65535 f 
-');
-      for (let i = 1; i <= 5; i++) pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n 
-`);
-      pushStr(`trailer
-<< /Size 6 /Root 1 0 R >>
-startxref
-${xref}
-%%EOF`);
+      pushStr('xref\n0 6\n0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
       return new Blob(chunks, { type: 'application/pdf' });
     }
 
@@ -1206,8 +1203,7 @@ ${xref}
       const lines = [db.settings.name.toUpperCase(), db.settings.subName, '--------------------------------', `No: ${inv.number}`, `Tgl: ${formatDateID(inv.date)}`, `Plgn: ${getCustomerName(inv.customerId)}`, '--------------------------------'];
       inv.items.forEach(it => lines.push(`${it.name} (${it.qty}x) = ${formatRp((Number(it.qty) || 0) * (Number(it.price) || 0))}`));
       lines.push('--------------------------------', `TOTAL: ${formatRp(tot.total)}`);
-      return lines.join('
-');
+      return lines.join('\n');
     }
 
     function previewThermal(invId) {
@@ -1318,7 +1314,7 @@ ${xref}
     }
 
     function openPwaGuideModal() {
-      openModal(`<div class="p-5 space-y-3 text-xs sm:text-sm"><h3 class="font-bold">Pasang Aplikasi (PWA)</h3><p>Android Chrome: <strong>&#8942; &rarr; Tambahkan ke Layar Utama / Install aplikasi</strong>.</p><p>PC Chrome/Edge: klik ikon <strong>Install</strong> di address bar.</p><div class="flex justify-end"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Mengerti</button></div></div>`, 'max-w-md');
+      openModal(`<div class="p-5 space-y-3 text-xs sm:text-sm"><h3 class="font-bold">Pasang Aplikasi (PWA)</h3><p>Android Chrome: <strong>⋮ &rarr; Tambahkan ke Layar Utama / Install aplikasi</strong>.</p><p>PC Chrome/Edge: klik ikon <strong>Install</strong> di address bar.</p><div class="flex justify-end"><button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 text-slate-950">Mengerti</button></div></div>`, 'max-w-md');
     }
 
     window.addEventListener('DOMContentLoaded', () => { initTheme(); syncBrandUI(); syncCatalogDatalist(); initPWA(); renderCurrentView(); });
