@@ -271,6 +271,17 @@
     const THEME_KEY = 'nwproject_theme_v2';
     const DEFAULT_LOGO_PATH = 'logo1.png';
 
+    const COMPLAINT_PRESETS = [
+      'Mesin brebet / susah starter',
+      'CVT gredek / tarikan berat',
+      'Rem blong / bunyi mencicit',
+      'Ganti oli & servis berkala',
+      'Mati total / tidak ada daya',
+      'Layar blank / bergaris',
+      'Cepat panas / drop baterai',
+      'Korslet / bau terbakar'
+    ];
+
     const FALLBACK_LOGO_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
         <rect width="200" height="200" rx="28" fill="#000000"/>
@@ -780,7 +791,8 @@
           (inv.number || '').toLowerCase().includes(q) ||
           custName.includes(q) ||
           (inv.unit || '').toLowerCase().includes(q) ||
-          (inv.serialNumber || '').toLowerCase().includes(q);
+          (inv.serialNumber || '').toLowerCase().includes(q) ||
+          (inv.complaint || '').toLowerCase().includes(q);
         return matchStatus && matchQ;
       });
 
@@ -799,7 +811,7 @@
             <div class="flex items-center gap-2">
               <div class="relative flex-1 sm:w-64">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" value="${escapeHtml(invoiceSearchQuery)}" oninput="invoiceSearchQuery=this.value; renderCurrentView();" placeholder="Cari nota, unit, plat/SN..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-amberbrand-500" />
+                <input type="text" value="${escapeHtml(invoiceSearchQuery)}" oninput="invoiceSearchQuery=this.value; renderCurrentView();" placeholder="Cari nota, unit, keluhan..." class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-amberbrand-500" />
               </div>
               <button onclick="openInvoiceModal()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-950 flex items-center gap-1.5">
                 <i class="fa-solid fa-plus"></i> Baru
@@ -849,7 +861,7 @@
                         <td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 font-medium">${escapeHtml(getCustomerName(inv.customerId))}</td>
                         <td class="px-4 py-3.5">
                           <div class="text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(inv.unit || '-')}</div>
-                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(inv.serialNumber || '-')}</div>
+                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(inv.serialNumber || '-')}${inv.complaint ? ` • ${escapeHtml(inv.complaint)}` : ''}</div>
                         </td>
                         <td class="px-4 py-3.5 whitespace-nowrap">${statusBadge(inv.status)}</td>
                         <td class="px-4 py-3.5 text-right whitespace-nowrap">
@@ -1413,6 +1425,23 @@
     function openInvoiceModal(id = null) { openDocModal('invoice', id); }
     function openQuoteModal(id = null) { openDocModal('quote', id); }
 
+    function applyComplaintPreset(val) {
+      const input = document.getElementById('docComplaint');
+      if (!input) return;
+      if (val === '__custom__') {
+        input.value = '';
+        input.focus();
+        return;
+      }
+      if (val) {
+        const current = input.value.trim();
+        const parts = current ? current.split(',').map(s => s.trim()).filter(Boolean) : [];
+        if (!parts.includes(val)) {
+          input.value = current ? `${current}, ${val}` : val;
+        }
+      }
+    }
+
     function openDocModal(type, id = null) {
       const list = type === 'quote' ? db.quotes : db.invoices;
       const existing = id ? list.find(x => x.id === id) : null;
@@ -1484,9 +1513,16 @@
               <label class="block text-[11px] font-bold text-slate-700 dark:text-amberbrand-400 mb-1">No. Plat / Serial Number</label>
               <input id="docSerial" type="text" value="${escapeHtml(doc.serialNumber || '')}" placeholder="Contoh: AD 1234 XY / SN-98765" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
             </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-amberbrand-400 mb-1">Keluhan / Kerusakan</label>
-              <input id="docComplaint" type="text" value="${escapeHtml(doc.complaint || '')}" placeholder="Contoh: Mesin brebet / Layar mati total" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            <div class="sm:col-span-2 space-y-1.5">
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-amberbrand-400">Keluhan / Kerusakan</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="docComplaintPreset" onchange="applyComplaintPreset(this.value); this.value='';" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <option value="">-- Pilih Preset --</option>
+                  ${COMPLAINT_PRESETS.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')}
+                  <option value="__custom__">Lainnya (Ketik manual)</option>
+                </select>
+                <input id="docComplaint" type="text" value="${escapeHtml(doc.complaint || '')}" placeholder="Pilih preset atau ketik keluhan..." class="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+              </div>
             </div>
           </div>
 
@@ -1940,7 +1976,9 @@
     function buildStandaloneNotaHtml(inv) {
       const tot = calcDocTotals(inv);
       const custName = escapeHtml(getCustomerName(inv.customerId));
-      const logoSrc = escapeHtml(thermalBwLogoCache || getActiveLogoSrc());
+      const rawLogo = thermalBwLogoCache || getActiveLogoSrc();
+      const logoSrc = escapeHtml(rawLogo && rawLogo.length < 180000 ? rawLogo : FALLBACK_LOGO_SVG);
+      const fallbackSrc = escapeHtml(FALLBACK_LOGO_SVG);
       const rowsHtml = (inv.items || []).map(it => {
         const qty = Number(it.qty) || 0;
         const price = Number(it.price) || 0;
@@ -1976,7 +2014,7 @@
   </div>
   <div class="paper">
     <div style="text-align:center;margin-bottom:6px;">
-      <img src="${logoSrc}" alt="Logo" style="width:36mm;max-height:26mm;object-fit:contain;display:block;margin:0 auto 4px;" />
+      <img src="${logoSrc}" onerror="this.onerror=null;this.src='${fallbackSrc}';" alt="Logo" style="width:36mm;max-height:26mm;object-fit:contain;display:block;margin:0 auto 4px;" />
       <div style="font-weight:700;font-size:12px;">${escapeHtml(db.settings.name)}</div>
       <div style="font-size:10px;font-weight:700;">${escapeHtml(db.settings.subName)}</div>
       ${db.settings.address ? `<div style="font-size:9px;">${escapeHtml(db.settings.address)}</div>` : ''}
@@ -2011,6 +2049,35 @@
   </div>
 </body>
 </html>`;
+    }
+
+    function openNotaPreviewTab(inv) {
+      const html = buildStandaloneNotaHtml(inv);
+      const win = window.open('', '_blank');
+
+      if (win) {
+        try {
+          win.opener = null;
+          win.document.open();
+          win.document.write(html);
+          win.document.close();
+          if (win.document.body && win.document.body.innerHTML.trim() !== '') {
+            return true;
+          }
+        } catch (e) {
+          // Lanjut ke fallback Blob URL
+        }
+      }
+
+      try {
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const fallbackWin = window.open(blobUrl, '_blank');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        return Boolean(fallbackWin);
+      } catch (e) {
+        return false;
+      }
     }
 
     async function generateThermalPdfFile(inv) {
@@ -2090,14 +2157,11 @@
 
       try {
         if (mode === 'view') {
-          const win = window.open('', '_blank', 'noopener');
-          if (!win) {
+          const opened = openNotaPreviewTab(inv);
+          if (!opened) {
             showToast('Pop-up diblokir browser. Izinkan pop-up atau pakai Cetak Nota 80mm.', 'info');
             return;
           }
-          win.document.open();
-          win.document.write(buildStandaloneNotaHtml(inv));
-          win.document.close();
           showToast('Tab pratinjau nota dibuka (tanpa download otomatis).', 'info');
           return;
         }
